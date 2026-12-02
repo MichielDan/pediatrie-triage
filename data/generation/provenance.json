@@ -1,0 +1,22 @@
+{
+ "generator_model": "claude-opus-5-5 (Anthropic)",
+ "generation_interface": "interactive Claude Code session; text written directly by the model, no API script",
+ "sampling_parameters": "not set and not known (no temperature/top_p/seed control in this interface)",
+ "generation_date": "2026-12-02",
+ "inputs": "rows of data/generation/case_plan.json (seed 42), processed in batches of 25",
+ "raw_outputs": "data/generation/raw/batch_01..10.jsonl (frozen; downstream steps deterministic with seed 42)",
+ "instructions_summary": [
+  "one initial caregiver message per plan row, Flemish colloquial Dutch",
+  "persona fields used only for caregiver voice/context; child profile created separately within the planned age band",
+  "style targets (length, health literacy, spelling errors, dialect, explicit negation) sampled independently of intended urgency",
+  "intended urgency is a generation target, not a reference label",
+  "displayed age + message must suffice for assessment",
+  "AI proposal written per case: urgency (U1-U5 or 'Niet betrouwbaar te bepalen'), alarm codes A01-A23 present / explicitly absent, information sufficiency, one follow-up question, one Dutch reasoning sentence"
+ ],
+ "reproducibility_note": "the generation step itself is not bit-for-bit reproducible; outputs are frozen in the raw files",
+ "downstream_model": "Qwen3-1.7B (intended); generator deliberately a different, stronger model",
+ "known_limitations": [
+  "one model wrote both vignettes and proposals (shared blind spots possible)",
+  "caregiver relation adjusted where the planned relation was implausible; actual relation stored per case"
+ ]
+}

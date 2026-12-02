@@ -1,0 +1,199 @@
+{
+ "checked_at": "2026-12-02T15:34:52.440361+00:00",
+ "all_passed": true,
+ "checks": {
+  "n_test_200": {
+   "passed": true,
+   "detail": 200
+  },
+  "n_dev_50": {
+   "passed": true,
+   "detail": 50
+  },
+  "test_40_per_intended": {
+   "passed": true,
+   "detail": {
+    "U3": 40,
+    "U1": 40,
+    "U2": 40,
+    "U4": 40,
+    "U5": 40
+   }
+  },
+  "dev_10_per_intended": {
+   "passed": true,
+   "detail": {
+    "U2": 10,
+    "U4": 10,
+    "U5": 10,
+    "U1": 10,
+    "U3": 10
+   }
+  },
+  "blind_50_10_per_intended": {
+   "passed": true,
+   "detail": {
+    "U3": 10,
+    "U1": 10,
+    "U2": 10,
+    "U5": 10,
+    "U4": 10
+   }
+  },
+  "ids_unique_neutral": {
+   "passed": true,
+   "detail": null
+  },
+  "id_order_shuffled": {
+   "passed": true,
+   "detail": "longest run of identical intended urgency in ID order: 4"
+  },
+  "one_unique_persona_per_vignette": {
+   "passed": true,
+   "detail": null
+  },
+  "test_personas_from_test_active": {
+   "passed": true,
+   "detail": null
+  },
+  "dev_personas_from_dev_active": {
+   "passed": true,
+   "detail": null
+  },
+  "no_reserved_persona_in_train_export": {
+   "passed": true,
+   "detail": "reserved uuids found in train export: 0"
+  },
+  "persona_replacements_logged": {
+   "passed": true,
+   "detail": "no reserve personas used; replacements: 0 (see data/split_manifest.json)"
+  },
+  "p1_sheets": {
+   "passed": true,
+   "detail": [
+    "Kostenmatrix_Voorstel",
+    "Handleiding_Alarmsymptomen",
+    "Testset_200"
+   ]
+  },
+  "p1_rows_ordered_by_test_id": {
+   "passed": true,
+   "detail": null
+  },
+  "p1_case_text_and_proposals_match_metadata": {
+   "passed": true,
+   "detail": null
+  },
+  "p1_blind_rows_have_no_proposal_values": {
+   "passed": true,
+   "detail": null
+  },
+  "p1_review_cells_empty": {
+   "passed": true,
+   "detail": null
+  },
+  "p1_no_comments": {
+   "passed": true,
+   "detail": null
+  },
+  "p1_freeze_filter_validation": {
+   "passed": true,
+   "detail": {
+    "freeze": "D8",
+    "filter": "A7:T207",
+    "n_validations": 6
+   }
+  },
+  "cost_matrix_marked_proposal": {
+   "passed": true,
+   "detail": null
+  },
+  "cost_matrix_approval_empty": {
+   "passed": true,
+   "detail": null
+  },
+  "p1_blind_proposals_absent_from_file": {
+   "passed": true,
+   "detail": "0 leaked strings"
+  },
+  "p2_sheets": {
+   "passed": true,
+   "detail": [
+    "Handleiding_Alarmsymptomen",
+    "Testset_50_Blind"
+   ]
+  },
+  "p2_columns": {
+   "passed": true,
+   "detail": [
+    "test_id",
+    "leeftijd_kind",
+    "beschrijving_ouder",
+    "urgentie_pediater_2",
+    "alarmsymptomen_aanwezig_p2",
+    "alarmsymptomen_afwezig_p2",
+    "voldoende_informatie_p2",
+    "opmerking_p2"
+   ]
+  },
+  "shared_cases_identical_ids_ages_text": {
+   "passed": true,
+   "detail": null
+  },
+  "p2_review_cells_empty": {
+   "passed": true,
+   "detail": null
+  },
+  "p2_no_ai_or_p1_content_anywhere": {
+   "passed": true,
+   "detail": []
+  },
+  "p2_freeze_filter_validation": {
+   "passed": true,
+   "detail": null
+  },
+  "guides_identical_content": {
+   "passed": true,
+   "detail": null
+  },
+  "guide_version_0_1_in_both": {
+   "passed": true,
+   "detail": "Annotatiehandleiding pediatrische triage — versie 0.1"
+  },
+  "guide_approval_fields_empty": {
+   "passed": true,
+   "detail": null
+  },
+  "guide_correction_cells_empty": {
+   "passed": true,
+   "detail": null
+  },
+  "dev_sheet_only": {
+   "passed": true,
+   "detail": null
+  },
+  "dev_rows_ordered": {
+   "passed": true,
+   "detail": null
+  },
+  "dev_review_cells_empty": {
+   "passed": true,
+   "detail": null
+  },
+  "dev_proposals_match": {
+   "passed": true,
+   "detail": null
+  },
+  "leakage_report_present": {
+   "passed": true,
+   "detail": {
+    "n_flagged": 46,
+    "unresolved": 0
+   }
+  },
+  "no_cross_split_paraphrase_retained": {
+   "passed": true,
+   "detail": null
+  }
+ }
+}

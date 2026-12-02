@@ -1,0 +1,22 @@
+# Python 3.12. Exact versions of the environment the code was developed and smoke-tested in (~/.venvs/pediatrie).
+# On a CUDA machine, install the torch build matching your CUDA version first (https://pytorch.org), same version.
+torch==2.15.0
+transformers==5.25.0
+trl==1.19.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+safetensors==0.8.0
+tokenizers==0.23.3
+huggingface_hub==2.5.0
+sentence-transformers==6.3.0
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+openpyxl==3.1.5
+tqdm==4.70.1
+pytest==9.2.0
+# 4-bit loading of the <=8B zero-shot reference (evaluate.py --load-4bit); CUDA only, not tested on the Mac.
+bitsandbytes==0.50.2; sys_platform == "linux"
+# Optional, faster GRPO generation (train_grpo.py --vllm): pip install vllm (pick the version matching torch 2.15).

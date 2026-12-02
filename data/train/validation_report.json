@@ -1,0 +1,1922 @@
+{
+ "validated_at": "2026-12-02T17:51:11.684077+00:00",
+ "inputs": [
+  "data/train/raw/generations.jsonl",
+  "data/train/raw/labels.jsonl"
+ ],
+ "n_plan_slots": 2220,
+ "n_generated": 2220,
+ "n_labelled": 2220,
+ "n_accepted": 1038,
+ "n_rejected": 1182,
+ "rejection_rate": 0.5324,
+ "rejections_by_stage": {
+  "agreement": 1175,
+  "message": 7
+ },
+ "rejection_reasons": {
+  "blind_label_differs_from_target": 1175,
+  "age_unparseable": 3,
+  "age_outside_band": 4
+ },
+ "accepted_per_urgency": {
+  "U1": 224,
+  "U2": 214,
+  "U3": 203,
+  "U4": 197,
+  "U5": 200
+ },
+ "target_vs_blind_label": {
+  "U1": {
+   "U1": 224,
+   "U2": 67,
+   "U3": 9
+  },
+  "U2": {
+   "U1": 97,
+   "U2": 214,
+   "U3": 96,
+   "U4": 16
+  },
+  "U3": {
+   "U1": 32,
+   "U2": 93,
+   "U3": 203,
+   "U4": 93,
+   "U5": 3
+  },
+  "U4": {
+   "U1": 8,
+   "U2": 8,
+   "U3": 38,
+   "U4": 197,
+   "U5": 47
+  },
+  "U5": {
+   "U1": 5,
+   "U2": 5,
+   "U3": 61,
+   "U4": 497,
+   "U5": 200
+  }
+ },
+ "shortcut_check_per_urgency": {
+  "U1": {
+   "n": 224,
+   "median_words": 65,
+   "share_geen_koorts": 0.308,
+   "share_any_geen": 0.5,
+   "share_question_mark": 0.058
+  },
+  "U2": {
+   "n": 214,
+   "median_words": 68,
+   "share_geen_koorts": 0.416,
+   "share_any_geen": 0.631,
+   "share_question_mark": 0.079
+  },
+  "U3": {
+   "n": 203,
+   "median_words": 68,
+   "share_geen_koorts": 0.424,
+   "share_any_geen": 0.655,
+   "share_question_mark": 0.079
+  },
+  "U4": {
+   "n": 197,
+   "median_words": 70,
+   "share_geen_koorts": 0.411,
+   "share_any_geen": 0.756,
+   "share_question_mark": 0.086
+  },
+  "U5": {
+   "n": 200,
+   "median_words": 67,
+   "share_geen_koorts": 0.515,
+   "share_any_geen": 0.825,
+   "share_question_mark": 0.24
+  }
+ },
+ "n_code_removals": 187,
+ "code_removals": [
+  {
+   "slot": "train-0009",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ],
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0013",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0020",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0021",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0034",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0042",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ],
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0050",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0060",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0085",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0134",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0155",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0161",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0166",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0181",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0184",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ],
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0186",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0188",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0195",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0201",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0209",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0231",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0233",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0236",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0237",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0240",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0258",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0261",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0265",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0266",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0280",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0290",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0305",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0308",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0319",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0322",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0334",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0336",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0352",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0357",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0382",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0383",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0399",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0401",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0407",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0443",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0451",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0460",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0465",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0476",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0500",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0513",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0519",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0565",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0569",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0611",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0638",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0645",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0671",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0680",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0683",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ],
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0685",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0692",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0701",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0717",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0718",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0720",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0728",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0734",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0736",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0745",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0761",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0775",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0790",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0806",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0820",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0844",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ],
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0845",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0863",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0887",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0899",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0900",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0938",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0941",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0948",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0962",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0971",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0976",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0981",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1023",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1028",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1038",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1049",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1050",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1059",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1076",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1096",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1106",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1110",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1120",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1132",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1148",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1157",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1161",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1169",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1170",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1173",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1182",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1183",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1197",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1200",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1204",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1213",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1223",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1226",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1272",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1274",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1284",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1287",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1291",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1295",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1305",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1317",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1325",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1333",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1341",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1360",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1368",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1390",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1401",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1405",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1414",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1416",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1424",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1425",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1426",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1432",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1436",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1474",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1478",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1490",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1500",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1526",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1570",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1578",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1627",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1633",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1634",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1638",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1657",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1673",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1694",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1719",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ],
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1722",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1805",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ],
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1825",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1829",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1841",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1845",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1846",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1855",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1869",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1879",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1880",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1889",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ],
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1899",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1913",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1933",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1938",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1942",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1947",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1959",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-1986",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2002",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2043",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2071",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2073",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2077",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2088",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2092",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2140",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2151",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2172",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2183",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2184",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ],
+    [
+     "A11",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2216",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2217",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-2218",
+   "removed": [
+    [
+     "A09",
+     "afwezig"
+    ]
+   ]
+  }
+ ],
+ "n_age_warnings": 4,
+ "age_warnings": [
+  {
+   "slot": "train-0353",
+   "type": "number_with_age_unit_differs_from_displayed_age",
+   "found": [
+    "3"
+   ]
+  },
+  {
+   "slot": "train-0899",
+   "type": "number_with_age_unit_differs_from_displayed_age",
+   "found": [
+    "2"
+   ]
+  },
+  {
+   "slot": "train-1764",
+   "type": "number_with_age_unit_differs_from_displayed_age",
+   "found": [
+    "2"
+   ]
+  },
+  {
+   "slot": "train-2109",
+   "type": "number_with_age_unit_differs_from_displayed_age",
+   "found": [
+    "2"
+   ]
+  }
+ ],
+ "note": "Rule-based + blind-label agreement filter. Leakage vs test/dev and the >=100 manual check are separate steps."
+}

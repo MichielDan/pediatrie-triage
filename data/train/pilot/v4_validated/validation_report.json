@@ -1,0 +1,92 @@
+{
+ "validated_at": "2026-12-02T16:28:05.767511+00:00",
+ "inputs": [
+  "data/train/pilot/v4_gen.jsonl",
+  "data/train/pilot/v4_label.jsonl"
+ ],
+ "n_plan_slots": 1500,
+ "n_generated": 25,
+ "n_labelled": 25,
+ "n_accepted": 15,
+ "n_rejected": 10,
+ "rejection_rate": 0.4,
+ "rejections_by_stage": {
+  "agreement": 10
+ },
+ "rejection_reasons": {
+  "blind_label_differs_from_target": 10
+ },
+ "accepted_per_urgency": {
+  "U1": 4,
+  "U2": 2,
+  "U3": 3,
+  "U4": 5,
+  "U5": 1
+ },
+ "target_vs_blind_label": {
+  "U1": {
+   "U1": 4,
+   "U2": 1
+  },
+  "U2": {
+   "U1": 1,
+   "U2": 2
+  },
+  "U3": {
+   "U2": 1,
+   "U3": 3,
+   "U4": 2
+  },
+  "U4": {
+   "U3": 2,
+   "U4": 5
+  },
+  "U5": {
+   "U3": 1,
+   "U4": 2,
+   "U5": 1
+  }
+ },
+ "n_code_removals": 4,
+ "code_removals": [
+  {
+   "slot": "train-0009",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0012",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0020",
+   "removed": [
+    [
+     "A11",
+     "aanwezig"
+    ]
+   ]
+  },
+  {
+   "slot": "train-0021",
+   "removed": [
+    [
+     "A09",
+     "aanwezig"
+    ]
+   ]
+  }
+ ],
+ "n_age_warnings": 0,
+ "age_warnings": [],
+ "note": "Rule-based + blind-label agreement filter. Leakage vs test/dev and the >=100 manual check are separate steps."
+}

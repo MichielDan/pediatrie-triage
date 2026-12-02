@@ -1,0 +1,37 @@
+# --- Test material: NEVER commit (goes to Lars separately, only for the final run) ---
+data/test_metadata.json
+data/reviewed/test_*
+data/reviewed/review_flags.json
+data/reviewed/agreement_blind50.json
+data/review_dispatch.json
+data/leakage_candidates.json
+data/leakage_report.json
+data/leakage_train_check.json
+data/split_manifest.json
+data/persona_assignments.json
+data/eval_personas.jsonl
+data/generation/raw/
+data/generation/case_plan.json
+data/generation/case_manifest_part.json
+review/triage_pediater_*.xlsx
+review/ingevuld/
+results/test/
+# hardcoded notes in this script describe test cases
+src/make_leakage_report.py
+
+# --- Too large / not ours ---
+data/train_personas.jsonl
+slides_nl.pdf
+
+# --- Training outputs (adapters go to the HF Hub) ---
+runs/
+
+# --- Local / generated ---
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+.DS_Store
+~$*.xlsx

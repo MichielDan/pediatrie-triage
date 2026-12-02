@@ -1,0 +1,1792 @@
+{
+ "status": "KANDIDAAT-onderzoeksmateriaal; AI-voorstellen zijn niet klinisch gevalideerd",
+ "annotation_guide_version": "0.1",
+ "seed": 42,
+ "generation_provenance": {
+  "generator_model": "claude-opus-5-5 (Anthropic)",
+  "generation_interface": "interactive Claude Code session; text written directly by the model, no API script",
+  "sampling_parameters": "not set and not known (no temperature/top_p/seed control in this interface)",
+  "generation_date": "2026-12-02",
+  "inputs": "rows of data/generation/case_plan.json (seed 42), processed in batches of 25",
+  "raw_outputs": "data/generation/raw/batch_01..10.jsonl (frozen; downstream steps deterministic with seed 42)",
+  "instructions_summary": [
+   "one initial caregiver message per plan row, Flemish colloquial Dutch",
+   "persona fields used only for caregiver voice/context; child profile created separately within the planned age band",
+   "style targets (length, health literacy, spelling errors, dialect, explicit negation) sampled independently of intended urgency",
+   "intended urgency is a generation target, not a reference label",
+   "displayed age + message must suffice for assessment",
+   "AI proposal written per case: urgency (U1-U5 or 'Niet betrouwbaar te bepalen'), alarm codes A01-A23 present / explicitly absent, information sufficiency, one follow-up question, one Dutch reasoning sentence"
+  ],
+  "reproducibility_note": "the generation step itself is not bit-for-bit reproducible; outputs are frozen in the raw files",
+  "downstream_model": "Qwen3-1.7B (intended); generator deliberately a different, stronger model",
+  "known_limitations": [
+   "one model wrote both vignettes and proposals (shared blind spots possible)",
+   "caregiver relation adjusted where the planned relation was implausible; actual relation stored per case"
+  ]
+ },
+ "cases": [
+  {
+   "dev_id": "DEV-001",
+   "split": "dev",
+   "generation_slot": "dev-049",
+   "persona_uuid": "15df5973-137c-4b5a-843a-f3975cca480f",
+   "caregiver_relation": "plusouder",
+   "leeftijd_kind": "4 jaar",
+   "leeftijd_maanden": 48.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "De zoon van mijn vriendin heeft 39,8 koorts. Na een hevige hoestbui heeft hij kleine rode puntjes rond zijn ogen gekregen die niet weggaan als ik er een glas op druk. Elders op zijn lichaam zie ik ze niet. Hij is wel actief en drinkt.",
+   "intended_urgency": "U2",
+   "complaint_family": "koorts",
+   "case_family_id": "FAM-DEV-001",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A05",
+      "label": "Niet-wegdrukbare vlekjes"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Komen er puntjes bij op zijn romp, armen of benen?",
+    "redenering": "Niet-wegdrukbare puntjes bij koorts vragen snelle beoordeling, ook al is de verdeling rond de ogen na hoesten mogelijk onschuldig."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-002",
+   "split": "dev",
+   "generation_slot": "dev-010",
+   "persona_uuid": "395db618-13f9-4fad-bfd9-40d724c46adb",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "11 maanden",
+   "leeftijd_maanden": 11.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Onze zoon hoest nu vijf dagen en heeft een loopneus. Hij eet en drinkt gewoon, slaapt wat onrustiger en speelt overdag zoals altijd. Moeten we langs de huisarts?",
+   "intended_urgency": "U4",
+   "complaint_family": "ademhaling",
+   "case_family_id": "FAM-DEV-002",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft hij koorts of ademt hij sneller dan normaal?",
+    "redenering": "Hoest en verkoudheid bij een zuigeling die eet, drinkt en speelt, is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-003",
+   "split": "dev",
+   "generation_slot": "dev-044",
+   "persona_uuid": "f3ba2ea2-db06-4044-a7ff-b06bea21e539",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "3 jaar",
+   "leeftijd_maanden": 36.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn kleindochter is eergisteren van een opstapje gevallen. Ze mankt sindsdien een beetje met haar linkerbeen, maar ze stapt en loopt overal naartoe. Er is een kleine blauwe plek op haar knie.",
+   "intended_urgency": "U4",
+   "complaint_family": "ledematen",
+   "case_family_id": "FAM-DEV-003",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft ze koorts of wordt het manken erger?",
+    "redenering": "Licht manken na een kleine val bij een kind dat stapt en loopt, is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-004",
+   "split": "dev",
+   "generation_slot": "dev-028",
+   "persona_uuid": "fc653fe8-31ec-4c89-bdf2-64a75b85aeb0",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "2 maanden",
+   "leeftijd_maanden": 2.0,
+   "age_band": "zuigeling_1-3m",
+   "beschrijving_ouder": "Goeiedag. Onze dochter draait haar hoofdje altijd naar rechts, ook als ze in haar bedje ligt. Haar achterhoofd wordt daar wat plat. Ze drinkt goed, lacht naar ons en volgt ons met haar ogen. De verpleegkundige van Kind en Gezin zei dat we een kiné moesten overwegen. Moet ze daarvoor eerst naar de huisarts?",
+   "intended_urgency": "U4",
+   "complaint_family": "overig",
+   "case_family_id": "FAM-DEV-004",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Voelt u een bolletje in haar halsspier?",
+    "redenering": "Een voorkeurshouding van het hoofd bij een goed drinkende, alerte zuigeling is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-005",
+   "split": "dev",
+   "generation_slot": "dev-006",
+   "persona_uuid": "e4704e18-e3ff-4511-a68b-da7abff7a98d",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "3 jaar",
+   "leeftijd_maanden": 36.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn zoon heeft sinds vanochtend twee rode ogen met geel pus, zijn wimpers plakten aan elkaar toen hij wakker werd. Hij speelt en eet gewoon.",
+   "intended_urgency": "U4",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-005",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Zijn zijn oogleden gezwollen of heeft hij koorts?",
+    "redenering": "Een etterige conjunctivitis bij een kind dat speelt en eet, is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-006",
+   "split": "dev",
+   "generation_slot": "dev-050",
+   "persona_uuid": "9c847ad6-dc6b-4943-b36b-4dfba6bdf4f7",
+   "caregiver_relation": "pleegouder",
+   "leeftijd_kind": "5 jaar",
+   "leeftijd_maanden": 60.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "Ons pleegzoontje heeft kleine parelachtige bultjes met een putje in het midden op zijn buik. Hij heeft er geen last van en speelt.",
+   "intended_urgency": "U4",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-006",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Zijn er bultjes die rood of ontstoken worden?",
+    "redenering": "Waarschijnlijk molluscum contagiosum bij een kind zonder klachten is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-007",
+   "split": "dev",
+   "generation_slot": "dev-007",
+   "persona_uuid": "247776df-6e21-409d-91e8-72676e86ea0a",
+   "caregiver_relation": "plusouder",
+   "leeftijd_kind": "5 jaar",
+   "leeftijd_maanden": 60.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "Ons Tuur (zoontje van mijn vriendin) heeft nen blauwe plek op zijn scheen van tegen de tafel te lopen. Hij stapt gewoon en het is nie dik.",
+   "intended_urgency": "U5",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-007",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft hij nog andere blauwe plekken zonder duidelijke oorzaak?",
+    "redenering": "Een kneuzing van het scheenbeen bij een kind dat normaal stapt, vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-008",
+   "split": "dev",
+   "generation_slot": "dev-012",
+   "persona_uuid": "2223938a-b6df-44e6-9fc3-686e23a97a45",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "14 jaar",
+   "leeftijd_maanden": 168.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "Ik ben bij ons dochter thuis en de kachel heeft heel de avond gebrand in de kleine living. We hebben allemaal hoofdpijn en zijn misselijk. Mijn kleinzoon van 14 lag in de zetel en is nu nie meer wakker te krijgen, hij ademt wel. De rookmelder heeft nie gepiept en we hebben gene CO-melder. Ik heb de ramen opengezet.",
+   "intended_urgency": "U1",
+   "complaint_family": "intoxicatie",
+   "case_family_id": "FAM-DEV-008",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "geen",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A01",
+      "label": "Verminderd bewustzijn / moeilijk wekbaar"
+     },
+     {
+      "code": "A21",
+      "label": "Inname van mogelijk schadelijke stof"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Kunnen jullie allemaal naar buiten, en ademt hij regelmatig?",
+    "redenering": "Een niet-wekbare adolescent met hoofdpijn en misselijkheid bij huisgenoten wijst op koolmonoxidevergiftiging."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-009",
+   "split": "dev",
+   "generation_slot": "dev-046",
+   "persona_uuid": "68dbaa85-c669-41b3-a3e4-9661af82455b",
+   "caregiver_relation": "grootvader",
+   "leeftijd_kind": "8 jaar",
+   "leeftijd_maanden": 96.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Mijn kleinzoon is in een glazen deur gevallen en heeft een diepe snee aan de binnenkant van zijn pols. Het bloeden is gestopt met drukken, maar hij zegt dat zijn pink en ringvinger raar aanvoelen, alsof ze slapen. Hij is niet duizelig.",
+   "intended_urgency": "U2",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-009",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Kan hij zijn vingers volledig strekken en buigen?",
+    "redenering": "Een diepe polswonde met gevoelsstoornis in de vingers wijst op mogelijk zenuw- of peesletsel dat snel beoordeeld moet worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-010",
+   "split": "dev",
+   "generation_slot": "dev-017",
+   "persona_uuid": "89b387cb-ba9c-498a-954b-f037631c094a",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "10 jaar",
+   "leeftijd_maanden": 120.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Mijn zoon is met zijn fiets gevallen en kreeg het stuur in zijn buik. Een uur later heeft hij steeds meer buikpijn, links bovenaan, en hij ziet bleek. Hij heeft zijn hoofd niet gestoten. Er is geen bloed in zijn plas gezien.",
+   "intended_urgency": "U2",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-010",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A18",
+      "label": "Hevige pijn"
+     },
+     {
+      "code": "A04",
+      "label": "Bleek, grauw, gemarmerd of blauw"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A19",
+      "label": "Hoofdletsel met alarmkenmerken"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Wordt hij duizelig of slaperig?",
+    "redenering": "Toenemende buikpijn met bleekheid na een stuurtrauma kan op inwendig letsel wijzen en vraagt snelle beoordeling."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-011",
+   "split": "dev",
+   "generation_slot": "dev-009",
+   "persona_uuid": "799b4328-41ec-4398-8da6-3fd48159506c",
+   "caregiver_relation": "pleegouder",
+   "leeftijd_kind": "3 weken",
+   "leeftijd_maanden": 0.69,
+   "age_band": "neonaat_0-28d",
+   "beschrijving_ouder": "Goedendag, ons pleegkindje heeft sinds een paar dagen een felrode luieruitslag in de plooien van haar liesjes, met kleine rode puntjes ernaast die zich lijken te verspreiden. De zinkzalf helpt niet. Ze heeft ook wat witte plekjes in haar mond. Ze drinkt wel goed, heeft geen koorts en huilt alleen bij het verschonen. Ze is verder alert en tevreden. Moeten we hiermee naar de huisarts?",
+   "intended_urgency": "U4",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-011",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A09",
+      "label": "Koorts bij jonge zuigeling"
+     },
+     {
+      "code": "A11",
+      "label": "Slecht drinken bij zuigeling"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Zijn er blaasjes, pusjes of open plekken?",
+    "redenering": "Vermoedelijke candida-luierdermatitis met spruw bij een goed drinkende neonaat zonder koorts is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-012",
+   "split": "dev",
+   "generation_slot": "dev-004",
+   "persona_uuid": "ab04b4e7-53e4-4b8b-9ec6-aafd51a52ff4",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "2 jaar",
+   "leeftijd_maanden": 24.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Ons kleinke heeft sinds gisteren knalrode wangskes, alsof ze een klets gekregen heeft, en vandaag ook een kantachtig uitslagske op haar armen. Ze had vorige week wa snot en een bitje koorts maar da is over. Ze heeft gene koorts meer, ze eet en speelt. In de crèche zijn er meer kindjes met hetzelfde. Moeten we daarmee naar den dokter of is da iets onschuldigs?",
+   "intended_urgency": "U4",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-012",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is er iemand zwanger in de directe omgeving?",
+    "redenering": "Vermoedelijke vijfde ziekte bij een peuter die speelt en geen koorts heeft, is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-013",
+   "split": "dev",
+   "generation_slot": "dev-036",
+   "persona_uuid": "6a23f372-ece8-4c5b-bee5-e9a610407458",
+   "caregiver_relation": "pleegouder",
+   "leeftijd_kind": "6 weken",
+   "leeftijd_maanden": 1.38,
+   "age_band": "zuigeling_1-3m",
+   "beschrijving_ouder": "Onze pleegdochter lag na de fles in haar wipstoeltje en ineens stopte ze met ademen, misschien een seconde of vijftien. Ze werd bleek rond haar mond en slap. Toen ik haar oppakte begon ze terug te ademen en na een minuut was ze weer zichzelf. Ze heeft geen koorts en ze heeft niet overgegeven. Nu drinkt ze weer en kijkt ze rond.",
+   "intended_urgency": "U2",
+   "complaint_family": "ademhaling",
+   "case_family_id": "FAM-DEV-013",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A04",
+      "label": "Bleek, grauw, gemarmerd of blauw"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A09",
+      "label": "Koorts bij jonge zuigeling"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is dit eerder gebeurd en ademt ze nu regelmatig?",
+    "redenering": "Een korte ademstop met verkleuring en slapte bij een jonge zuigeling vraagt snelle beoordeling, ook al is ze nu hersteld."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-014",
+   "split": "dev",
+   "generation_slot": "dev-030",
+   "persona_uuid": "81cfa3e7-a4e4-44e9-b505-ce7ef2c73a52",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "8 maanden",
+   "leeftijd_maanden": 8.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Mijn zoontje heeft een beetje hete koffie over zijn onderbeen gekregen. Ik heb het twintig minuten gekoeld. Er is een rode plek zo groot als een bankkaart met een paar kleine blaartjes. Hij is niet geraakt in zijn gezicht en huilt nu minder.",
+   "intended_urgency": "U3",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-014",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is de huid ergens wit of gevoelloos?",
+    "redenering": "Een tweedegraadsbrandwonde bij een zuigeling moet binnen enkele uren verzorgd worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-015",
+   "split": "dev",
+   "generation_slot": "dev-039",
+   "persona_uuid": "c5531824-1c7b-415c-87e6-ad751fbe078f",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "2 jaar",
+   "leeftijd_maanden": 24.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn kleinzoon had drie dagen hoge koorts tot 40, zonder dat we zagen waarvan. Gisteren is de koorts plots weggegaan en vanmorgen heeft hij kleine roze vlekjes op zijn buik en rug. Ze jeuken niet en ze verdwijnen als ik erop druk. Hij is weer vrolijk, eet en drinkt. Is dat iets ernstigs?",
+   "intended_urgency": "U4",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-015",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A05",
+      "label": "Niet-wegdrukbare vlekjes"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is hij even alert als anders?",
+    "redenering": "Wegdrukbare uitslag na het zakken van de koorts bij een vrolijke peuter past bij een onschuldige virale aandoening."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-016",
+   "split": "dev",
+   "generation_slot": "dev-041",
+   "persona_uuid": "353591b3-a3c1-4997-a16a-89ed6e5b899f",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "3 jaar",
+   "leeftijd_maanden": 36.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "Mijn kleindochter heeft na het spelen in de zon kleine rode bultjes in haar nek en op haar borst. Ze is niet verbrand en heeft geen koorts. Welke zonnecrème is het beste voor haar?",
+   "intended_urgency": "U5",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-016",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Jeuken de bultjes erg of verdwijnen ze in de koelte?",
+    "redenering": "Vermoedelijke hitte-uitslag bij een kind zonder koorts vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-017",
+   "split": "dev",
+   "generation_slot": "dev-048",
+   "persona_uuid": "83f2d52f-320b-4812-826c-d62d5c56df95",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "7 maanden",
+   "leeftijd_maanden": 7.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Ons zoontje stopt met ademen, hij wordt blauw en hangt slap in mijn armen.",
+   "intended_urgency": "U1",
+   "complaint_family": "ademhaling",
+   "case_family_id": "FAM-DEV-017",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A04",
+      "label": "Bleek, grauw, gemarmerd of blauw"
+     },
+     {
+      "code": "A13",
+      "label": "Verminderde reactie op omgeving"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Ademt hij nu?",
+    "redenering": "Ademstilstand met cyanose en slapte bij een zuigeling is levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-018",
+   "split": "dev",
+   "generation_slot": "dev-011",
+   "persona_uuid": "03e52508-c2fd-4495-9a6c-a14c570368c8",
+   "caregiver_relation": "plusouder",
+   "leeftijd_kind": "4 jaar",
+   "leeftijd_maanden": 48.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "Hallo, ons Lotte, het dochterke van mijn vriend, heeft sinds gisteren een dik rood ooglid aan de linkerkant en vandaag zit haar oog bijna helemaal dicht. Ze heeft 39 koorts en ze zegt da het pijn doet als ze naar opzij kijkt. Ze was vorige week verkouden. Ze ligt veel in de zetel en drinkt wa minder. We twijfelen of we tot morgen kunnen wachten.",
+   "intended_urgency": "U2",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-018",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Ziet ze nog goed met dat oog?",
+    "redenering": "Een gezwollen, dichtgegroeid ooglid met koorts en pijn bij oogbewegingen wijst op orbitale cellulitis."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-019",
+   "split": "dev",
+   "generation_slot": "dev-033",
+   "persona_uuid": "6562f7cf-e279-4f4f-97c8-811a6a5daff5",
+   "caregiver_relation": "oudere broer (18 jaar)",
+   "leeftijd_kind": "13 jaar",
+   "leeftijd_maanden": 156.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "mijn broer heeft vuurwerk in zijn hand laten ontploffe. zijn hand is rood met blare en zwart aan de duim, maar hij kan al zijn vingers beweege. het bloed niet.",
+   "intended_urgency": "U3",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-019",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "veel",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Hoe groot is het verbrande deel en voelt hij alles in zijn vingers?",
+    "redenering": "Een brandwonde van de hand met blaren moet binnen enkele uren verzorgd worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-020",
+   "split": "dev",
+   "generation_slot": "dev-025",
+   "persona_uuid": "8c4932a8-7897-4fdd-a5e0-e231a09d86a0",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "15 jaar",
+   "leeftijd_maanden": 180.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "mijn zoon was aan het slijpe met de slijpschijf zonder bril en nu zit er iets in zijn oog. het is rood en traant en hij kan het nie goed opendoen. we hebbe al gespoeld.",
+   "intended_urgency": "U3",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-020",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "veel",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Ziet hij wazig met dat oog?",
+    "redenering": "Een vermoedelijk metaaldeeltje in het oog moet binnen enkele uren verwijderd worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-021",
+   "split": "dev",
+   "generation_slot": "dev-027",
+   "persona_uuid": "193ba752-e09d-4148-b6e6-da7cf5a60a03",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "6 dagen",
+   "leeftijd_maanden": 0.2,
+   "age_band": "neonaat_0-28d",
+   "beschrijving_ouder": "Onze baby voelt koud aan, ze wil niet meer drinken en kreunt bij elke ademhaling. Ze huilt bijna niet meer. Geen koorts gemeten, 35,8.",
+   "intended_urgency": "U1",
+   "complaint_family": "koorts",
+   "case_family_id": "FAM-DEV-021",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A02",
+      "label": "Ernstige ademnood"
+     },
+     {
+      "code": "A11",
+      "label": "Slecht drinken bij zuigeling"
+     },
+     {
+      "code": "A12",
+      "label": "Zwak, hoog of aanhoudend huilen"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is ze nog wekbaar en ademt ze regelmatig?",
+    "redenering": "Een neonaat met lage temperatuur, kreunen en niet drinken wijst op mogelijke sepsis."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-022",
+   "split": "dev",
+   "generation_slot": "dev-032",
+   "persona_uuid": "65b0d3c2-24ab-4457-9787-564f8221dcf6",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "6 weken",
+   "leeftijd_maanden": 1.38,
+   "age_band": "zuigeling_1-3m",
+   "beschrijving_ouder": "Ons kindje heeft 38,6, ze is grauw, helemaal slap en drinkt niet meer.",
+   "intended_urgency": "U1",
+   "complaint_family": "koorts",
+   "case_family_id": "FAM-DEV-022",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A09",
+      "label": "Koorts bij jonge zuigeling"
+     },
+     {
+      "code": "A04",
+      "label": "Bleek, grauw, gemarmerd of blauw"
+     },
+     {
+      "code": "A13",
+      "label": "Verminderde reactie op omgeving"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Reageert ze nog op aanraking?",
+    "redenering": "Koorts met grauwe kleur, slapte en niet drinken bij een zuigeling van 6 weken wijst op sepsis."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-023",
+   "split": "dev",
+   "generation_slot": "dev-021",
+   "persona_uuid": "4d49368c-4f33-4e09-b5cc-f20012b9c95b",
+   "caregiver_relation": "plusouder",
+   "leeftijd_kind": "5 jaar",
+   "leeftijd_maanden": 60.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "De zoon van mijn vriend heeft op een vaatwastablet gebeten. Nu kwijlt hij heel veel, hij maakt een gierend geluid bij het ademhale en krijgt bijna geen lucht.",
+   "intended_urgency": "U1",
+   "complaint_family": "intoxicatie",
+   "case_family_id": "FAM-DEV-023",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "veel",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A21",
+      "label": "Inname van mogelijk schadelijke stof"
+     },
+     {
+      "code": "A23",
+      "label": "Stridor, kwijlen of niet kunnen slikken"
+     },
+     {
+      "code": "A02",
+      "label": "Ernstige ademnood"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Wordt hij blauw of suf?",
+    "redenering": "Bijtende inname met kwijlen, stridor en ernstige ademnood is levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-024",
+   "split": "dev",
+   "generation_slot": "dev-023",
+   "persona_uuid": "2dd1ac6c-c359-4e32-a5d1-76b46c5ae3ef",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "3 jaar",
+   "leeftijd_maanden": 36.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn kleinzoon heeft soms moeite met kaka doen, om de twee dagen, en dan is het hard. Hij eet weinig groeten en fruit. Welke voeding kan ik best geven om dat te verbeteren? Hij speelt en is vrolijk.",
+   "intended_urgency": "U5",
+   "complaint_family": "buik_uro",
+   "case_family_id": "FAM-DEV-024",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "veel",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft hij pijn bij het kakken of bloed op het wc-papier?",
+    "redenering": "Lichte obstipatie bij een vrolijke peuter vraagt voedingsadvies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-025",
+   "split": "dev",
+   "generation_slot": "dev-003",
+   "persona_uuid": "8397eb2a-ae0b-4ee6-9f33-e474c524c797",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "13 jaar",
+   "leeftijd_maanden": 156.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "Mijn dochter is op school gevallen en een van haar bovenste voortanden is er helemaal uit, met wortel en al. Ik heb de tand in een bekertje melk gestoken. Ze heeft geen hoofdpijn en is niet buiten bewustzijn geweest. Het is twintig minuten geleden.",
+   "intended_urgency": "U2",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-025",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A19",
+      "label": "Hoofdletsel met alarmkenmerken"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is de tand nog heel en bewaart u hem zonder de wortel aan te raken?",
+    "redenering": "Een uitgeslagen blijvende tand moet zo snel mogelijk teruggeplaatst worden voor de beste kans op behoud."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-026",
+   "split": "dev",
+   "generation_slot": "dev-001",
+   "persona_uuid": "41e8121a-3888-4d78-9564-60ae872ec102",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "16 dagen",
+   "leeftijd_maanden": 0.53,
+   "age_band": "neonaat_0-28d",
+   "beschrijving_ouder": "Onze dochter heeft sinds gisteren een rode, harde zwelling onder haar linkertepel. Vandaag is de roodheid wat groter en voelt het warm aan. Ze drinkt nog haar voedingen en we hebben 37,4 gemeten.",
+   "intended_urgency": "U3",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-026",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is ze minder alert of drinkt ze minder dan gisteren?",
+    "redenering": "Een rode, warme zwelling van de borstklier bij een neonaat wijst op een infectie die dezelfde dag beoordeeld moet worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-027",
+   "split": "dev",
+   "generation_slot": "dev-038",
+   "persona_uuid": "969f23fb-4cf7-4f12-8bf0-1770346b43ab",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "5 jaar",
+   "leeftijd_maanden": 60.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "Onze zoon snurkt 's nachts, vooral als hij verkouden is. We horen geen pauzes in zijn ademhaling en hij is overdag niet moe. Moet daar iets aan gebeuren?",
+   "intended_urgency": "U5",
+   "complaint_family": "overig",
+   "case_family_id": "FAM-DEV-027",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Hoort u soms dat hij even stopt met ademen of naar lucht hapt?",
+    "redenering": "Snurken zonder ademstops of overdagklachten vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-028",
+   "split": "dev",
+   "generation_slot": "dev-031",
+   "persona_uuid": "04aaed2a-7c13-4503-ae2c-639b1d5304f5",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "9 jaar",
+   "leeftijd_maanden": 108.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Hallo, onze dochter heeft sinds drie dagen een dikke pijnlijke klier aan de rechterkant van haar hals. Hij is nu zo groot als een pruim en de huid erboven wordt rood en warm. Ze heeft 38,8 koorts. Ze kan haar hoofd draaien en slikken gaat. Ze eet minder maar drinkt goed.",
+   "intended_urgency": "U3",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-028",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft ze moeite met slikken of ademen?",
+    "redenering": "Een groeiende, rode, pijnlijke halsklier met koorts vraagt beoordeling binnen enkele uren."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-029",
+   "split": "dev",
+   "generation_slot": "dev-037",
+   "persona_uuid": "95547a64-051b-41dc-a52c-276ac0e65e9b",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "7 jaar",
+   "leeftijd_maanden": 84.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "mijn kleindochter heeft sinds de nieuwe zeep jeukende rode plekjes op haar armen en buik. geen koorts, geen zwelling van haar gezicht.",
+   "intended_urgency": "U4",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-029",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "veel",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U4",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A20",
+      "label": "Tekenen van anafylaxie"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Verdwijnen de plekjes na stoppen met de zeep?",
+    "redenering": "Een jeukende huidreactie zonder algemene of ademhalingsklachten is niet dringend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-030",
+   "split": "dev",
+   "generation_slot": "dev-018",
+   "persona_uuid": "878ae072-f335-49cd-955d-53141c21c7f5",
+   "caregiver_relation": "grootmoeder",
+   "leeftijd_kind": "2 jaar",
+   "leeftijd_maanden": 24.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn kleindochter heeft sinds vannacht 39 koorts en trekt aan haar oor. Ze is huilerig en drinkt minder dan anders.",
+   "intended_urgency": "U3",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-030",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft ze vandaag nog natte luiers gehad?",
+    "redenering": "Koorts met oorpijn en minder drinken bij een peuter vraagt beoordeling binnen enkele uren."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-031",
+   "split": "dev",
+   "generation_slot": "dev-019",
+   "persona_uuid": "8ddff429-ecf9-465f-bab7-7426b31f7f7d",
+   "caregiver_relation": "pleegouder",
+   "leeftijd_kind": "9 maanden",
+   "leeftijd_maanden": 9.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Ons pleegkindje heeft 39,6 koorts en het zachte plekje op haar hoofd staat bol. Ze is wel wakker en kijkt rond, ze drinkt een beetje. Geen vlekjes gezien.",
+   "intended_urgency": "U2",
+   "complaint_family": "koorts",
+   "case_family_id": "FAM-DEV-031",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A07",
+      "label": "Bolle fontanel"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A05",
+      "label": "Niet-wegdrukbare vlekjes"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is ze makkelijk te troosten en reageert ze normaal op u?",
+    "redenering": "Koorts met een bolle fontanel is een NICE-rood kenmerk, ook bij een zuigeling die wakker is."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-032",
+   "split": "dev",
+   "generation_slot": "dev-002",
+   "persona_uuid": "9d8d0e99-6b0f-49cf-bb81-b61876848be0",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "8 jaar",
+   "leeftijd_maanden": 96.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Ons Lars heeft bij het vissen met zijn nonkel een vishaak in zijn wijsvinger gekregen. Den haak zit er helemaal in met de weerhaak, we krijgen hem er nie uit. Het bloedt een beetje en hij kan zijn vinger bewegen.",
+   "intended_urgency": "U3",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-032",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Weet u wanneer hij zijn laatste tetanusvaccinatie kreeg?",
+    "redenering": "Een vishaak met weerhaak in de vinger moet binnen enkele uren verwijderd worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-033",
+   "split": "dev",
+   "generation_slot": "dev-022",
+   "persona_uuid": "fc22b8d6-fe78-4e05-8190-43731b778067",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "14 jaar",
+   "leeftijd_maanden": 168.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "Ons Jef heeft een pijnlijke dikke rode bult op zijn dij, zo groot als een ei, en die wordt groter. Vandaag had hij 38,4. Hij kan nog stappen maar het doet pijn. Er komt nog gene pus uit.",
+   "intended_urgency": "U3",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-033",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "enkele",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Loopt er een rode streep vanaf de bult naar boven?",
+    "redenering": "Een groeiend abces met koorts bij een adolescent die nog stapt, vraagt beoordeling binnen enkele uren."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-034",
+   "split": "dev",
+   "generation_slot": "dev-005",
+   "persona_uuid": "4114485c-fc1d-4f28-b423-d9984174c74f",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "18 maanden",
+   "leeftijd_maanden": 18.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Ons dochterke heeft 37,8 en er komen tandjes door denk ik, ze kwijlt veel en bijt op alles. Ze drinkt goe en heeft natte pampers. Mag ik iets geven tegen de pijn?",
+   "intended_urgency": "U5",
+   "complaint_family": "koorts",
+   "case_family_id": "FAM-DEV-034",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "enkele",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A10",
+      "label": "Tekenen van uitdroging"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Hoeveel weegt ze ongeveer?",
+    "redenering": "Lichte temperatuursverhoging bij doorkomende tanden met goed drinken vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-035",
+   "split": "dev",
+   "generation_slot": "dev-015",
+   "persona_uuid": "950b5cf8-b6fd-4111-a29c-cebc10575b50",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "9 jaar",
+   "leeftijd_maanden": 108.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Mijn dochter heeft een strontje op haar bovenste ooglid, een klein rood bultje met een geel puntje. Haar oog zelf is niet rood en ze ziet goed. Ze heeft geen koorts. Kan ik er iets warm op leggen?",
+   "intended_urgency": "U5",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-035",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Zwelt het hele ooglid op?",
+    "redenering": "Een strontje zonder uitbreiding of koorts vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-036",
+   "split": "dev",
+   "generation_slot": "dev-016",
+   "persona_uuid": "76dd0491-1b34-4f80-b98a-9b04aae6ffe1",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "6 jaar",
+   "leeftijd_maanden": 72.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "mijn zoon heeft pijn. hij ligt in de zetel. weet nie goe wat het is, gene koorts gemeten.",
+   "intended_urgency": "U4",
+   "complaint_family": "overig",
+   "case_family_id": "FAM-DEV-036",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "enkele",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "Niet betrouwbaar te bepalen",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Nee",
+    "voorstel_vervolgvraag": "Waar heeft hij pijn, sinds wanneer, en hoe erg is het?",
+    "redenering": "Plaats, duur en ernst van de pijn zijn onbekend, waardoor geen verdedigbare urgentie te kiezen is."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-037",
+   "split": "dev",
+   "generation_slot": "dev-008",
+   "persona_uuid": "ae002a77-dcb4-4e7f-95de-9abbe01da664",
+   "caregiver_relation": "grootvader",
+   "leeftijd_kind": "10 jaar",
+   "leeftijd_maanden": 120.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Mijn kleinzoon heeft een blaar op zijn hiel door zijn nieuwe schoenen. De blaar is nog dicht en niet rood rondom. Hij heeft geen koorts. Moet ik die doorprikken?",
+   "intended_urgency": "U5",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-037",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Wordt de huid rond de blaar rood of warm?",
+    "redenering": "Een gesloten wrijvingsblaar zonder infectietekens vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-038",
+   "split": "dev",
+   "generation_slot": "dev-040",
+   "persona_uuid": "9da3ffcb-186a-4dc2-9ec5-f18b45800885",
+   "caregiver_relation": "grootvader",
+   "leeftijd_kind": "10 maanden",
+   "leeftijd_maanden": 10.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Mijn kleindochter heeft aan het navulflesje van mijn e-sigaret gezogen. Ze heeft nog niet overgegeven en doet nog normaal.",
+   "intended_urgency": "U2",
+   "complaint_family": "intoxicatie",
+   "case_family_id": "FAM-DEV-038",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A21",
+      "label": "Inname van mogelijk schadelijke stof"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Hoeveel ontbreekt er ongeveer en welke nicotinesterkte staat op het flesje?",
+    "redenering": "Inname van nicotinevloeistof door een zuigeling kan snel ernstige vergiftiging geven en vraagt snelle beoordeling."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-039",
+   "split": "dev",
+   "generation_slot": "dev-034",
+   "persona_uuid": "4e68bef8-8275-421b-bbd5-fbb19a1f530a",
+   "caregiver_relation": "grootvader",
+   "leeftijd_kind": "2 jaar",
+   "leeftijd_maanden": 24.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn kleinzoon is gevallen op de stoep en heeft een schaafwonde op zijn kin. Ik heb het afgewassen met water, het bloed is gestopt. Hij speelt alweer.",
+   "intended_urgency": "U5",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-039",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "veel",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Staat de wonde open of zit er nog vuil in?",
+    "redenering": "Een gereinigde schaafwonde bij een peuter die speelt, vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-040",
+   "split": "dev",
+   "generation_slot": "dev-029",
+   "persona_uuid": "7d05b8d3-d2e0-4f68-a0a2-11ac60abc21a",
+   "caregiver_relation": "plusouder",
+   "leeftijd_kind": "3 jaar",
+   "leeftijd_maanden": 36.0,
+   "age_band": "kleuter_3-6j",
+   "beschrijving_ouder": "Het dochtertje van mijn vriendin is uit het raam van de eerste verdieping gevallen op de oprit. Ze huilde eerst maar nu reageert ze nauwelijks en ze heeft overgegeven. Er komt wat bloed uit haar oor. We hebben haar niet verplaatst.",
+   "intended_urgency": "U1",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-040",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A19",
+      "label": "Hoofdletsel met alarmkenmerken"
+     },
+     {
+      "code": "A01",
+      "label": "Verminderd bewustzijn / moeilijk wekbaar"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Ademt ze regelmatig?",
+    "redenering": "Een val van de eerste verdieping met sufheid, braken en bloed uit het oor is direct levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-041",
+   "split": "dev",
+   "generation_slot": "dev-024",
+   "persona_uuid": "e3e9871b-9ec8-441f-b181-f721a6a68ffd",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "6 maanden",
+   "leeftijd_maanden": 6.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Onze zoon is vanmorgen gevaccineerd en is wat huilerig. Geen koorts, drinkt goed. Mag ik paracetamol geven?",
+   "intended_urgency": "U5",
+   "complaint_family": "koorts",
+   "case_family_id": "FAM-DEV-041",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "enkele",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A11",
+      "label": "Slecht drinken bij zuigeling"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Hoeveel weegt hij?",
+    "redenering": "Lichte onrust na vaccinatie zonder koorts bij een goed drinkende zuigeling vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-042",
+   "split": "dev",
+   "generation_slot": "dev-042",
+   "persona_uuid": "d32b7cad-8836-4ba4-951e-3a0442a54618",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "2 jaar",
+   "leeftijd_maanden": 24.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn dochter heeft de zwangerschapsvitamines met ijzer van mij leeggegeten, ik denk een stuk of vijftien. Dat was een paar uur geleden. Nu braakt ze steeds, er zit bruin bloed in, en ze is heel suf. Ze heeft ook diaree. Ik had het potje niet goed weggezet.",
+   "intended_urgency": "U1",
+   "complaint_family": "intoxicatie",
+   "case_family_id": "FAM-DEV-042",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "veel",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A21",
+      "label": "Inname van mogelijk schadelijke stof"
+     },
+     {
+      "code": "A17",
+      "label": "Bloed in braaksel of ontlasting"
+     },
+     {
+      "code": "A01",
+      "label": "Verminderd bewustzijn / moeilijk wekbaar"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is ze nog wekbaar?",
+    "redenering": "IJzerinname met bloederig braken en sufheid bij een peuter is levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-043",
+   "split": "dev",
+   "generation_slot": "dev-043",
+   "persona_uuid": "337893c2-751d-4d46-a643-b6e009fc01ee",
+   "caregiver_relation": "tante (verzorger)",
+   "leeftijd_kind": "14 jaar",
+   "leeftijd_maanden": 168.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "Mijn nichtje kreeg tijdens de basketbaltraining een elleboog op haar neus. Haar neus staat wat scheef en bloedt al een halfuur, ook als ze haar neus dichtknijpt en voorover zit. Ze slikt veel bloed in en is wat bleek. Ze is bij bewustzijn gebleven en praat normaal.",
+   "intended_urgency": "U2",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-043",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "enkele",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A04",
+      "label": "Bleek, grauw, gemarmerd of blauw"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Is ze duizelig of moet ze bloed braken?",
+    "redenering": "Een neusbloeding die na een halfuur afdrukken niet stopt, met bleekheid, vraagt snelle beoordeling."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-044",
+   "split": "dev",
+   "generation_slot": "dev-026",
+   "persona_uuid": "241a6c8c-7cf1-445a-8c14-06336f975a1b",
+   "caregiver_relation": "pleegouder",
+   "leeftijd_kind": "2 weken",
+   "leeftijd_maanden": 0.46,
+   "age_band": "neonaat_0-28d",
+   "beschrijving_ouder": "Onze pleegzoon heeft in de luierstreek kleine puistjes met pus gekregen, en er komen er elke dag bij, met roodheid rond. Hij drinkt goed en heeft geen koorts. Hij is niet suf.",
+   "intended_urgency": "U3",
+   "complaint_family": "huid",
+   "case_family_id": "FAM-DEV-044",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "licht Vlaams",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A09",
+      "label": "Koorts bij jonge zuigeling"
+     },
+     {
+      "code": "A01",
+      "label": "Verminderd bewustzijn / moeilijk wekbaar"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Breidt de roodheid snel uit of komen er blaren?",
+    "redenering": "Uitbreidende pustels bij een neonaat wijzen op een bacteriële huidinfectie die dezelfde dag beoordeeld moet worden."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-045",
+   "split": "dev",
+   "generation_slot": "dev-020",
+   "persona_uuid": "31b13391-7bb1-4c0f-9de4-87e8c1a6cefd",
+   "caregiver_relation": "grootvader",
+   "leeftijd_kind": "9 weken",
+   "leeftijd_maanden": 2.07,
+   "age_band": "zuigeling_1-3m",
+   "beschrijving_ouder": "Ons kleinkind is van de zetel gerold, ongeveer een halve meter op het tapijt. Hij heeft direct en hard gehuild, maar na een paar minuten was hij te troosten. Hij heeft nie overgegeven en drinkt daarna zijn fles gewoon. Ik zie geen bult of blauwe plek. Mijn dochter is in paniek en vraagt of hij gezien moet worden omdat hij nog zo klein is.",
+   "intended_urgency": "U3",
+   "complaint_family": "trauma",
+   "case_family_id": "FAM-DEV-045",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "laag",
+    "spelling_errors": "enkele",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U3",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A19",
+      "label": "Hoofdletsel met alarmkenmerken"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Doet hij de komende uren nog normaal en drinkt hij goed?",
+    "redenering": "Een val bij een zuigeling jonger dan 3 maanden vraagt beoordeling binnen enkele uren, ook zonder alarmkenmerken."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-046",
+   "split": "dev",
+   "generation_slot": "dev-013",
+   "persona_uuid": "842eefd9-997e-4c8b-b484-8fa26c60e969",
+   "caregiver_relation": "ouder",
+   "leeftijd_kind": "8 jaar",
+   "leeftijd_maanden": 96.0,
+   "age_band": "schoolkind_6-12j",
+   "beschrijving_ouder": "Mijn zoon heeft een snoepje ingeslikt dat vastzit. Hij kan niet praten of hoesten en grijpt naar zijn keel.",
+   "intended_urgency": "U1",
+   "complaint_family": "ademhaling",
+   "case_family_id": "FAM-DEV-046",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A23",
+      "label": "Stridor, kwijlen of niet kunnen slikken"
+     },
+     {
+      "code": "A02",
+      "label": "Ernstige ademnood"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Kan hij nog geluid maken of hoesten?",
+    "redenering": "Een volledige luchtwegobstructie door een vreemd voorwerp is direct levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-047",
+   "split": "dev",
+   "generation_slot": "dev-045",
+   "persona_uuid": "835d0784-a989-4afa-9aae-1b59d0edca56",
+   "caregiver_relation": "pleegouder",
+   "leeftijd_kind": "4 maanden",
+   "leeftijd_maanden": 4.0,
+   "age_band": "zuigeling_3-12m",
+   "beschrijving_ouder": "Ons pleegkindje niest veel en heeft soms de hik. Ze heeft gene koorts en drinkt goe. Is da normaal?",
+   "intended_urgency": "U5",
+   "complaint_family": "overig",
+   "case_family_id": "FAM-DEV-047",
+   "style_targets": {
+    "length": "kort (1-2 zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "geen",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U5",
+    "voorstel_alarmsymptomen_aanwezig": [],
+    "voorstel_alarmsymptomen_afwezig": [
+     {
+      "code": "A11",
+      "label": "Slecht drinken bij zuigeling"
+     }
+    ],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Heeft ze een loopneus of hoest ze?",
+    "redenering": "Niezen en hikken bij een goed drinkende zuigeling zonder koorts vraagt advies."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-048",
+   "split": "dev",
+   "generation_slot": "dev-047",
+   "persona_uuid": "42c666fb-a19d-43a9-bc67-f302380f883c",
+   "caregiver_relation": "grootouder",
+   "leeftijd_kind": "2 jaar",
+   "leeftijd_maanden": 24.0,
+   "age_band": "peuter_1-3j",
+   "beschrijving_ouder": "Mijn kleinzoon had een uur geleden mijn pillendoos open en er ontbreken misschien twee pillen, maar ik weet niet goed welke. Ik neem medicatie voor mijn hart en suiker. Hij heeft geen klachten en speelt.",
+   "intended_urgency": "U2",
+   "complaint_family": "intoxicatie",
+   "case_family_id": "FAM-DEV-048",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "geen",
+    "dialect": "standaardtaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U2",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A21",
+      "label": "Inname van mogelijk schadelijke stof"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Welke medicatie zat er precies in de doos?",
+    "redenering": "Mogelijke inname van hart- of diabetesmedicatie door een peuter kan uitgesteld ernstige effecten geven en vraagt snelle beoordeling."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-049",
+   "split": "dev",
+   "generation_slot": "dev-035",
+   "persona_uuid": "b83d16b1-25a9-4fb7-a8ce-9d69d59ee6b4",
+   "caregiver_relation": "grootvader",
+   "leeftijd_kind": "15 jaar",
+   "leeftijd_maanden": 180.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "Goeienavond, ons kleindochter is vorige week aan haar amandelen geopereerd. Sinds een halfuur spuwt ze voortdurend helder rood bloed, ze heeft al een halve kom vol gespuwd en het stopt nie. Ze is heel wit en zegt da ze duizelig is. Haar ouders zijn op weg naar huis.",
+   "intended_urgency": "U1",
+   "complaint_family": "kno_oog",
+   "case_family_id": "FAM-DEV-049",
+   "style_targets": {
+    "length": "lang (6+ zinnen)",
+    "health_literacy": "hoog",
+    "spelling_errors": "enkele",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": false
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A04",
+      "label": "Bleek, grauw, gemarmerd of blauw"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Kan ze nog goed ademen en blijft ze bij bewustzijn?",
+    "redenering": "Een aanhoudende nabloeding na een amandeloperatie met bleekheid en duizeligheid is levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  },
+  {
+   "dev_id": "DEV-050",
+   "split": "dev",
+   "generation_slot": "dev-014",
+   "persona_uuid": "da6ac8bb-3212-42ae-a2ff-63bcd9c04bdf",
+   "caregiver_relation": "oudere stiefbroer (19 jaar)",
+   "leeftijd_kind": "15 jaar",
+   "leeftijd_maanden": 180.0,
+   "age_band": "adolescent_12-16j",
+   "beschrijving_ouder": "Mijn stiefbroer heeft op een feestje iets genome, een pilleke, wete nie wat. Nu ligt hij op de grond te schokke en reageert nie. Hij heeft nie gedronken zegge zijn vrienden.",
+   "intended_urgency": "U1",
+   "complaint_family": "intoxicatie",
+   "case_family_id": "FAM-DEV-050",
+   "style_targets": {
+    "length": "middel (3-5 zinnen)",
+    "health_literacy": "gemiddeld",
+    "spelling_errors": "veel",
+    "dialect": "sterk Vlaams/tussentaal",
+    "include_explicit_negation": true
+   },
+   "ai_proposal": {
+    "voorstel_urgentie": "U1",
+    "voorstel_alarmsymptomen_aanwezig": [
+     {
+      "code": "A21",
+      "label": "Inname van mogelijk schadelijke stof"
+     },
+     {
+      "code": "A08",
+      "label": "Stuip / convulsie"
+     },
+     {
+      "code": "A01",
+      "label": "Verminderd bewustzijn / moeilijk wekbaar"
+     }
+    ],
+    "voorstel_alarmsymptomen_afwezig": [],
+    "voorstel_voldoende_informatie": "Ja",
+    "voorstel_vervolgvraag": "Schokt hij nog en ademt hij?",
+    "redenering": "Een insult zonder reactie na inname van een onbekende drug is levensbedreigend."
+   },
+   "generation_provenance_ref": "data/generation/provenance.json",
+   "is_blind_shared": false
+  }
+ ]
+}
