@@ -16,7 +16,7 @@ from trl import GRPOConfig, GRPOTrainer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from modeling import ROOT, dtype, load_base, load_tokenizer, merge_adapters, read_stack, write_stack  # noqa: E402
-from reward import load_costs, trl_reward_funcs  # noqa: E402
+from reward import cost_source, load_costs, trl_reward_funcs  # noqa: E402
 from train_sft import LORA_TARGETS  # noqa: E402
 from triage_task import PROMPT_VERSION, load_train_split, render_prompt  # noqa: E402
 
@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--sft", required=True, help="SFT run directory (with stack.json)")
     ap.add_argument("--out")
-    ap.add_argument("--costs", help="JSON 5x5 cost matrix; default = COSTS in build_workbooks.py")
+    ap.add_argument("--costs", help="JSON 5x5 cost matrix; default = approved matrix, else proposal (reward.py)")
     ap.add_argument("--reward-weights", type=float, nargs=3, default=[1.0, 0.25, 0.25], metavar=("COST", "ALARM", "FORMAT"))
     ap.add_argument("--epochs", type=float, default=1)
     ap.add_argument("--lr", type=float, default=2e-5)
@@ -56,6 +56,7 @@ def main():
     tok.padding_side = "left"
     model = merge_adapters(load_base(base), sft_chain)
     costs = load_costs(args.costs)
+    print(f"cost matrix: {cost_source(args.costs)}", flush=True)
     train = load_train_split("train")
 
     cfg = GRPOConfig(
@@ -77,7 +78,7 @@ def main():
     trainer.save_model(str(out))
     write_stack(out, base, merge_first=[ROOT / d for d in sft_chain])
     json.dump({"stage": "grpo", "base": base, "sft": sft_chain, "seed": args.seed, "prompt_version": PROMPT_VERSION,
-               "costs": costs, "n_train": len(train), "args": vars(args),
+               "costs": costs, "cost_source": cost_source(args.costs), "n_train": len(train), "args": vars(args),
                "log_history": trainer.state.log_history}, open(out / "train_info.json", "w"), indent=1)
 
 

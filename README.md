@@ -20,8 +20,9 @@ python main.py --stages sft grpo --seeds 1       # subset of stages / seeds
 python main.py --dev                             # also dev (needs data/reviewed/dev_reviewed.json)
 python main.py --stages eval aggregate --final   # final run on the test set (test files added separately)
 ```
+GRPO waits for the cost matrix approved by the pediatrician (`python src/process_reviews.py --p1 <filled p1 workbook> --costs-only` → `data/reviewed/cost_matrix.json`). Until then `main.py` skips it, unless you pass `--proposal-costs`.
 Stages that already have output are skipped unless you pass `--force`. Each stage is a script in `src/`, and its docstring gives usage and options.
-Outputs: `runs/{sft,grpo}/seed<n>/` (LoRA adapter + `stack.json` + `train_info.json`) and `results/<split>/` (predictions, metrics with bootstrap 95% CI, `summary.{json,csv}`).
+Outputs: `runs/{sft,grpo}/seed<n>/` (LoRA adapter + `stack.json` + `train_info.json`) and `results/<split>/` (predictions, metrics with bootstrap 95% CI, `summary.{json,csv}`, `comparisons.csv` with paired bootstrap differences between systems).
 
 | Slow step | Estimate (one 24 GB GPU) |
 |---|---|

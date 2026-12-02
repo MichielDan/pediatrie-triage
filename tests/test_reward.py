@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from reward import alarm_f1, alarm_reward, cost_reward, format_reward, load_costs, trl_reward_funcs  # noqa: E402
 from triage_task import parse_output  # noqa: E402
 
-COSTS = load_costs()
+from build_workbooks import COSTS  # noqa: E402  the proposal, independent of a reviewed matrix
 
 
 def out(urg="U2", alarms=("A09",), mot="Koorts bij jonge zuigeling."):

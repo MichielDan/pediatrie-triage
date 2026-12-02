@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from metrics import bootstrap_ci, score  # noqa: E402
-from reward import load_costs  # noqa: E402
+from reward import cost_source, load_costs  # noqa: E402
 from triage_task import PROMPT_VERSION, ROOT, lenient_urgency, load_eval_split, parse_output, render_prompt  # noqa: E402
 
 
@@ -88,6 +88,7 @@ def main():
     if args.rescore and meta_path.exists():
         info = json.load(open(meta_path)).get("generation", {})
     json.dump({"name": args.name, "split": args.split, "prompt_version": PROMPT_VERSION, "costs": costs,
+               "cost_source": cost_source(args.costs),
                "skipped_gold": skipped, "n_unrecoverable_pred": sum(not r["pred_recovered"] for r in rows),
                "unrecoverable_policy": "scored as U5", "generation": info, "metrics": metrics},
               open(meta_path, "w"), indent=1)

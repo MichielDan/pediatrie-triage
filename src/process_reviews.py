@@ -3,6 +3,7 @@
 Usage:
   python src/process_reviews.py --p1 review/ingevuld/triage_pediater_1.xlsx \
       --p2 review/ingevuld/triage_pediater_2.xlsx --dev review/ingevuld/dev_pediater.xlsx
+  python src/process_reviews.py --p1 review/ingevuld/triage_pediater_1.xlsx --costs-only   # cost matrix only
 
 Rules (see README):
 - A blank review status is never approval; the row is reported as `niet_beoordeeld`.
@@ -14,19 +15,28 @@ Rules (see README):
 - Blind rows keep both independent ratings untouched; the reference label for a blind case stays
   open until consensus/adjudication is recorded in data/adjudication.json (separate fields).
 - Agreement is computed only when every blind row has an urgency from both pediatricians.
-Outputs: data/reviewed/test_reviewed.json, dev_reviewed.json, review_flags.json, agreement_blind50.json
+- Cost matrix (sheet Kostenmatrix_Voorstel, workbook p1): written to data/reviewed/cost_matrix.json only when
+  `Akkoord` with unchanged values or `Aanpassen` with changed values, all numbers >= 0 and a zero diagonal.
+  Anything else is flagged and no matrix is written (GRPO then keeps waiting; see reward.py).
+Outputs: data/reviewed/test_reviewed.json, dev_reviewed.json, review_flags.json, agreement_blind50.json,
+cost_matrix.json (+ cost_matrix_flags.json)
 """
 import argparse
 import json
 import re
+import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 LEVELS = ["U1", "U2", "U3", "U4", "U5"]
 NBB = "Niet betrouwbaar te bepalen"
 CODE_RE = re.compile(r"\bA\d{2}\b")
+
+from build_workbooks import COSTS  # noqa: E402  the proposal shown in the cost-matrix sheet
 
 
 def read_sheet(path, sheet):
@@ -150,12 +160,70 @@ def agreement(blind):
     return res
 
 
+def read_cost_matrix(path):
+    """Read the cost-matrix sheet of the p1 workbook. Returns (record or None if not approved, flags)."""
+    rows = list(openpyxl.load_workbook(path, data_only=True)["Kostenmatrix_Voorstel"].iter_rows(values_only=True))
+    first = lambda label: next(i for i, r in enumerate(rows) if r and r[0] == label)  # noqa: E731
+    top = first("Referentie ↓ / Voorspeld →") + 1
+    status_row = first("Beoordeling_kostenmatrix")
+    status = rows[status_row][1]
+    remark = rows[status_row + 1][1] if status_row + 1 < len(rows) else None
+    flags, costs = [], []
+    for i in range(5):
+        row = []
+        for j in range(5):
+            v = rows[top + i][j + 1]
+            try:
+                v = float(str(v).replace(",", "."))
+            except ValueError:
+                flags.append({"id": f"U{i + 1}->U{j + 1}", "flag": f"kostenmatrix_geen_getal:{v}"})
+                v = None
+            if v is not None and v < 0:
+                flags.append({"id": f"U{i + 1}->U{j + 1}", "flag": "kostenmatrix_negatief"})
+            row.append(int(v) if v is not None and v == int(v) else v)
+        costs.append(row)
+    if any(costs[i][i] not in (0, None) for i in range(5)):
+        flags.append({"id": "diagonaal", "flag": "kostenmatrix_diagonaal_niet_nul"})
+    changed = [f"U{i + 1}->U{j + 1}: {COSTS[i][j]} -> {costs[i][j]}" for i in range(5) for j in range(5)
+               if costs[i][j] != COSTS[i][j]]
+    if status is None:
+        flags.append({"id": "kostenmatrix", "flag": "kostenmatrix_niet_beoordeeld"})
+    elif status == "Akkoord" and changed:
+        flags.append({"id": "kostenmatrix", "flag": "kostenmatrix_akkoord_met_wijzigingen_verduidelijken"})
+    elif status == "Aanpassen" and not changed:
+        flags.append({"id": "kostenmatrix", "flag": "kostenmatrix_aanpassen_zonder_wijziging"})
+    elif status not in ("Akkoord", "Aanpassen"):
+        flags.append({"id": "kostenmatrix", "flag": f"kostenmatrix_onbekende_status:{status}"})
+    if flags:
+        return None, flags
+    return {"costs": costs, "status": status, "changed_from_proposal": changed, "opmerking": remark,
+            "source": str(Path(path).resolve().relative_to(ROOT)) if Path(path).resolve().is_relative_to(ROOT) else str(path),
+            "processed_at": datetime.now(timezone.utc).isoformat()}, []
+
+
+def write_cost_matrix(path, out):
+    rec, flags = read_cost_matrix(path)
+    if rec:
+        json.dump(rec, open(out / "cost_matrix.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(flags, open(out / "cost_matrix_flags.json", "w"), ensure_ascii=False, indent=1)
+    print(f"cost matrix: {'approved (' + rec['status'] + ') -> ' + str(out / 'cost_matrix.json') if rec else 'NOT approved'}"
+          f"; {len(flags)} flags")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--p1", required=True)
-    ap.add_argument("--p2", required=True)
+    ap.add_argument("--p2")
     ap.add_argument("--dev")
+    ap.add_argument("--costs-only", action="store_true", help="only process the cost matrix (p1 workbook)")
     args = ap.parse_args()
+    out = ROOT / "data/reviewed"
+    out.mkdir(exist_ok=True)
+    write_cost_matrix(args.p1, out)
+    if args.costs_only:
+        return
+    if not args.p2:
+        sys.exit("--p2 is required unless --costs-only")
     test_meta = {m["test_id"]: m for m in json.load(open(ROOT / "data/test_metadata.json"))["cases"]}
     flags, test_out, blind = [], {}, {}
     p1 = {r["test_id"]: r for r in read_sheet(args.p1, "Testset_200")}
@@ -184,8 +252,6 @@ def main():
     if adj_path.exists():
         for cid, a in json.load(open(adj_path)).items():
             test_out[cid]["adjudicated_label"] = a  # kept separate from the independent ratings
-    out = ROOT / "data/reviewed"
-    out.mkdir(exist_ok=True)
     json.dump(test_out, open(out / "test_reviewed.json", "w"), ensure_ascii=False, indent=1)
     if args.dev:
         dev_meta = {m["dev_id"]: m for m in json.load(open(ROOT / "data/dev_metadata.json"))["cases"]}

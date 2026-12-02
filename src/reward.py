@@ -5,23 +5,36 @@ All three components work on the strict parse (triage_task.parse_output):
   alarm   = F1(predicted codes, gold codes)     in [0, 1]; both empty = 1; unparsable = 0
   format  = 1 if strictly valid JSON else 0
 Default weights (train_grpo.py --reward-weights): 1.0, 0.25, 0.25.
-The cost matrix is a parameter: default = COSTS in build_workbooks.py (the proposal sent to the pediatricians),
-or a JSON file with a 5x5 list (rows = gold U1..U5, cols = predicted U1..U5).
+The cost matrix is a parameter (rows = gold U1..U5, cols = predicted U1..U5). Resolution order (cost_source):
+  1. --costs <file>: a JSON 5x5 list, or a dict with key "costs"
+  2. data/reviewed/cost_matrix.json: the matrix approved by the pediatrician (written by process_reviews.py)
+  3. COSTS in build_workbooks.py: our proposal, sent to the pediatrician for approval
 """
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from triage_task import LEVELS, parse_output  # noqa: E402
+from triage_task import LEVELS, ROOT, parse_output  # noqa: E402
+
+REVIEWED_COSTS = ROOT / "data/reviewed/cost_matrix.json"
+PROPOSAL = "proposal (build_workbooks.COSTS)"
+
+
+def cost_source(path=None):
+    if path:
+        return str(path)
+    return str(REVIEWED_COSTS.relative_to(ROOT)) if REVIEWED_COSTS.exists() else PROPOSAL
 
 
 def load_costs(path=None):
-    if path:
-        costs = json.load(open(path))
-    else:
+    src = cost_source(path)
+    if src == PROPOSAL:
         from build_workbooks import COSTS
         costs = COSTS
+    else:
+        costs = json.load(open(ROOT / src))
+        costs = costs["costs"] if isinstance(costs, dict) else costs
     assert len(costs) == 5 and all(len(r) == 5 for r in costs), "cost matrix must be 5x5"
     assert all(costs[i][i] == 0 for i in range(5)), "diagonal must be 0"
     return costs

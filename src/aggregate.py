@@ -2,8 +2,11 @@
 
 Usage: python src/aggregate.py --split test [--compare grpo:sft sft:zeroshot grpo:zeroshot]
 System = metrics-file name without its `_s<seed>` suffix (sft_s1, sft_s2, sft_s3 -> sft).
-Outputs results/<split>/summary.json and summary.csv (mean, sd over seeds per subset).
-Paired comparison per subset: per-case cost and U1-U2 under-triage, each first averaged over the seeds of a system.
+Outputs results/<split>/summary.json, summary.csv (mean, sd over seeds per subset) and comparisons.csv.
+Paired comparison per subset (metrics.paired_bootstrap): mean cost, U1-U2 under-triage (+ relative change),
+over-triage, linear weighted kappa and accuracy, a minus b, with a case-level bootstrap CI over all seeds.
+Plan checks: sft-zeroshot kappa diff > 0; grpo-sft under-triage diff CI < 0 with relative change <= -1/3,
+kappa diff not clearly negative, over-triage diff small and positive.
 """
 import argparse
 import csv
@@ -15,7 +18,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from metrics import LEVELS, SCALARS, paired_bootstrap_diff  # noqa: E402
+from metrics import LEVELS, PAIRED, SCALARS, paired_bootstrap  # noqa: E402
 from reward import load_costs  # noqa: E402
 from triage_task import ROOT  # noqa: E402
 
@@ -24,16 +27,13 @@ def system_of(name):
     return re.sub(r"_s\d+$", "", name)
 
 
-def per_case(pred_files, costs, subset):
-    """case id -> (mean cost, mean under-triage of a gold U1/U2 case or None) over the seeds of one system."""
-    acc = defaultdict(list)
+def load_runs(pred_files, subset):
+    """One dict per seed: case id -> (gold index, pred index), restricted to the subset."""
+    runs = []
     for f in pred_files:
-        for r in map(json.loads, open(f)):
-            if subset == "all" or r["subset"] == subset:
-                g, p = LEVELS.index(r["gold"]), LEVELS.index(r["pred"])
-                acc[r["id"]].append((costs[g][p], float(p > g) if g <= 1 else None))
-    return {cid: (statistics.mean(c for c, _ in v), None if v[0][1] is None else statistics.mean(u for _, u in v))
-            for cid, v in acc.items()}
+        rows = [r for r in map(json.loads, open(f)) if subset == "all" or r["subset"] == subset]
+        runs.append({r["id"]: (LEVELS.index(r["gold"]), LEVELS.index(r["pred"])) for r in rows})
+    return runs
 
 
 def main():
@@ -72,13 +72,8 @@ def main():
             continue
         res = {}
         for sub in next(iter(runs[a].values()))["metrics"]:
-            pa = per_case([d / f"{n}.predictions.jsonl" for n in runs[a]], costs, sub)
-            pb = per_case([d / f"{n}.predictions.jsonl" for n in runs[b]], costs, sub)
-            ids = sorted(set(pa) & set(pb))
-            crit = [i for i in ids if pa[i][1] is not None]
-            res[sub] = {"n": len(ids), "mean_cost": paired_bootstrap_diff([pa[i][0] for i in ids], [pb[i][0] for i in ids], args.n_boot)}
-            if crit:
-                res[sub]["undertriage_u1u2"] = paired_bootstrap_diff([pa[i][1] for i in crit], [pb[i][1] for i in crit], args.n_boot)
+            res[sub] = paired_bootstrap(load_runs([d / f"{n}.predictions.jsonl" for n in runs[a]], sub),
+                                        load_runs([d / f"{n}.predictions.jsonl" for n in runs[b]], sub), costs, args.n_boot)
         summary["comparisons"][f"{a}-{b}"] = res
 
     json.dump(summary, open(d / "summary.json", "w"), indent=1)
@@ -88,7 +83,20 @@ def main():
             w = csv.DictWriter(f, fieldnames=fields)
             w.writeheader()
             w.writerows(csv_rows)
-    print(f"{len(runs)} systems -> {d / 'summary.json'}")
+    with open(d / "comparisons.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["comparison", "subset", "metric", "a", "b", "diff", "ci_low", "ci_high", "p_two_sided",
+                    "relative_change", "rel_ci_low", "rel_ci_high"])
+        for pair, by_sub in summary["comparisons"].items():
+            for sub, res in by_sub.items():
+                for k in PAIRED:
+                    m = res[k]
+                    if m:
+                        rel = m.get("relative_change_ci") or [None, None]
+                        w.writerow([pair, sub, k, *(round(m[x], 4) for x in ("a", "b", "diff")), *(round(c, 4) for c in m["ci"]),
+                                    round(m["p_two_sided"], 4), *(None if v is None else round(v, 4)
+                                                                  for v in (m.get("relative_change"), *rel))])
+    print(f"{len(runs)} systems -> {d / 'summary.json'}, {d / 'comparisons.csv'}")
 
 
 if __name__ == "__main__":
