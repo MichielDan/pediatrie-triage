@@ -1,7 +1,9 @@
 """Summarise the team's manual check of the training vignettes (review/train_handcontrole.xlsx, filled in).
 
 The team are not clinicians: the check covers data quality and label-text consistency, not clinical correctness.
-A blank judgement is never counted as approval: a row counts as checked only when all four judgements are filled.
+The four judgements are pre-filled with 'all fine', so a pre-filled value is never counted as approval on its own:
+a row counts as checked only when the reviewer's initials are in `beoordelaar` and all four judgements are filled.
+Rows with changed judgements but no initials (forgotten sign-off) are reported as partial.
 Writes data/train/handcheck_results.json with rates (overall, per silver urgency, per reviewer) for usable message,
 codes supported by the text, rationale faithful to the message and urgency consistent with the guide's written
 descriptions, plus `ids_voor_pediater` (urgency 'Lijkt inconsistent' or 'Kan ik niet beoordelen').
@@ -21,6 +23,7 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[1]
 JUDGED = ["bericht_bruikbaar", "codes_oordeel", "motivering_klopt", "urgentie_signaal"]
 RATES = {"bericht_bruikbaar": "Ja", "codes_oordeel": "Akkoord", "motivering_klopt": "Ja", "urgentie_signaal": "Consistent"}
+DEFAULTS = RATES  # the pre-filled values in the workbook (build_train_check.DEFAULTS)
 
 
 def wilson(k, n, z=1.96):
@@ -62,8 +65,9 @@ def main():
         for k in JUDGED + ["opmerking", "beoordelaar"]:
             r[k] = r[k].strip() if isinstance(r[k], str) and r[k].strip() else None
     sample_ids = json.load(open(ROOT / "data/train/handcheck_sample.json"))["ids"]
-    checked = [r for r in rows if all(r[k] for k in JUDGED)]
-    partial = [r["train_id"] for r in rows if any(r[k] for k in JUDGED) and r not in checked]
+    checked = [r for r in rows if r["beoordelaar"] and all(r[k] for k in JUDGED)]
+    partial = [r["train_id"] for r in rows if r not in checked
+               and (r["beoordelaar"] or any(r[k] != DEFAULTS[k] for k in JUDGED))]
     by_level, by_reviewer = defaultdict(list), defaultdict(list)
     for r in checked:
         by_level[r["urgentie (zilver)"]].append(r)
@@ -83,7 +87,8 @@ def main():
         "ids_motivering_niet_ok": [r["train_id"] for r in checked if r["motivering_klopt"] != "Ja"],
         "ids_voor_pediater": [r["train_id"] for r in checked if r["urgentie_signaal"] != "Consistent"],
         "comments": {r["train_id"]: r["opmerking"] for r in checked if r["opmerking"]},
-        "note": "Rates with 95% Wilson intervals. Unchecked rows are excluded, never counted as approval. "
+        "note": "Rates with 95% Wilson intervals. Judgements were pre-filled with 'all fine'; a row counts as checked "
+                "only with the reviewer's initials. Unchecked rows are excluded, never counted as approval. "
                 "Nothing is removed from data/train/train_final.jsonl by this script.",
     }
     json.dump(out, open(args.out, "w"), ensure_ascii=False, indent=1)

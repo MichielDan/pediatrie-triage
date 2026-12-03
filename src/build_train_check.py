@@ -3,7 +3,8 @@
 Stratified random sample (seed 42) of N_PER_LEVEL accepted vignettes per urgency from data/train/train_final.jsonl.
 Checked by the project team, who are NOT clinicians: the check covers data quality and whether the silver label is
 consistent with the text and the written rules of guide v0.1 (no clinical judgement). Doubtful rows can go to the
-pediatrician. Sheets: team instruction, the 120 rows, the urgency scale and the alarm codes (both from src/guide.py).
+pediatrician. The four judgements are pre-filled with 'all fine'; a row only counts as checked once the reviewer puts
+their initials in `beoordelaar` (process_train_check.py). Sheets: team instruction, the 120 rows, the urgency scale and the alarm codes (both from src/guide.py).
 Outputs: review/train_handcontrole.xlsx and data/train/handcheck_sample.json (sampled ids + sampling settings).
 """
 import json
@@ -14,12 +15,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import openpyxl
+from openpyxl.comments import Comment
 from openpyxl.styles import Font
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guide  # noqa: E402
-from build_workbooks import (BORDER, F_EDIT, F_PROP, WRAP, add_list_dv, fit_heights, header,  # noqa: E402
-                             instruction_block, set_widths)
+from build_workbooks import (BORDER, F_EDIT, F_PROP, WRAP, add_list_dv, add_prompt_dv, fit_heights,  # noqa: E402
+                             header, instruction_block, set_widths)
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 42
@@ -37,8 +39,9 @@ INTRO = [
     ("Handcontrole synthetische trainingsvignetten — projectteam (geen klinische beoordeling)", True),
     (f"Steekproef van {N_PER_LEVEL} vignetten per urgentie (seed {SEED}) uit de aanvaarde trainingsset. Het label is "
      "zilver: het generatiedoel, bevestigd door een blind LLM-label. Het is niet door een clinicus beoordeeld.", False),
-    ("Lees eerst het tabblad ‘Instructie_team’. Vul per rij de vier gele keuzekolommen en ‘beoordelaar’ in. Leeg betekent "
-     "‘nog niet gecontroleerd’. Naslag: tabbladen ‘Urgentieschaal’ en ‘Codes’.", False),
+    ("Lees eerst het tabblad ‘Instructie_team’. De vier keuzekolommen staan standaard op ‘alles in orde’: wijzig enkel "
+     "uitzonderingen. Een rij telt pas als gecontroleerd als ‘beoordelaar’ (je initialen) is ingevuld. Klik op een gele cel "
+     "voor de invulhulp. Naslag: tabbladen ‘Urgentieschaal’ en ‘Codes’.", False),
 ]
 TEAM_INSTRUCTION = [
     ("Instructie voor het projectteam — handcontrole van de trainingsvignetten", True),
@@ -47,6 +50,10 @@ TEAM_INSTRUCTION = [
     ("Hoe. Je beoordeelt de tekst, niet de patiënt. Gebruik enkel wat er letterlijk in het bericht staat, samen met de "
      "omschrijvingen op de tabbladen ‘Urgentieschaal’ en ‘Codes’ (uit handleiding v0.1). Wat niet vermeld is, is onbekend — "
      "niet afwezig. Twijfel je, kies dan de twijfeloptie: dat is een geldig antwoord, gok niet.", False),
+    ("Standaardwaarden. Elke rij staat al op ‘alles in orde’ (Ja / Akkoord / Ja / Consistent). Lees het bericht, wijzig "
+     "alleen wat niet klopt en zet daarna je initialen in ‘beoordelaar’. Die initialen zijn je handtekening: een rij zonder "
+     "initialen telt als NIET gecontroleerd, ook al staan de standaardwaarden er. Zet ze dus nooit vooraf voor een hele "
+     "kolom. Klik op een gele cel voor de invulhulp; houd de muis op een kolomtitel voor uitleg.", False),
     ("1. bericht_bruikbaar — Klinkt dit als een echt eerste bericht van een ouder of verzorger? "
      "‘Nee - onrealistisch’: medisch jargon, een opsomming als checklist, een onmogelijk verloop. "
      "‘Nee - onduidelijk of tegenstrijdig’: leeftijd in de tekst ≠ leeftijd_kind, tegenstrijdige informatie. "
@@ -65,7 +72,7 @@ TEAM_INSTRUCTION = [
      "een U4/U5-label, of een kind dat normaal speelt en eet met een U1-label; schrijf in ‘opmerking’ welk niveau en waarom. "
      "‘Kan ik niet beoordelen’: het hangt af van klinische kennis. ‘Lijkt inconsistent’ betekent ‘voorleggen aan de "
      "pediater’, niet ‘het label is fout’: een alarmsymptoom is volgens de handleiding geen automatische urgentie.", False),
-    ("Werkwijze. Verdeel de rijen (bv. elk 60) en vul ‘beoordelaar’ in (initialen). Reken op 1–2 minuten per rij. "
+    ("Werkwijze. Verdeel de rijen (bv. elk 60). Reken op ongeveer 1 minuut per rij. "
      "Bewaar de ingevulde kopie als review/ingevuld/train_handcontrole.xlsx (het origineel niet overschrijven) en draai "
      "daarna python src/process_train_check.py.", False),
     ("Daarna. Rijen met ‘Lijkt inconsistent’ of ‘Kan ik niet beoordelen’ komen op een korte lijst die we kunnen voorleggen "
@@ -76,6 +83,22 @@ COLS = ["train_id", "leeftijd_kind", "bericht", "urgentie (zilver)", "alarmsympt
         "alarmsymptomen_afwezig", "voldoende_informatie", "motivering",
         "bericht_bruikbaar", "codes_oordeel", "motivering_klopt", "urgentie_signaal", "opmerking", "beoordelaar"]
 JUDGE_COLS = ["bericht_bruikbaar", "codes_oordeel", "motivering_klopt", "urgentie_signaal"]
+DEFAULTS = {k: CHOICES[k][0] for k in JUDGE_COLS}  # pre-filled; the reviewer only changes exceptions
+# Invulhulp: shown when a cell is selected (Excel input message, max ~250 chars); also a hover note on the header.
+HELP = {
+    "bericht_bruikbaar": "Echt eerste bericht van een ouder? Nee bij jargon/checklist, leeftijd tekst ≠ leeftijd_kind, "
+                         "Engels/afgebroken, of als het label verraden wordt (‘triage’, ‘U2’, ‘dit is dringend’).",
+    "codes_oordeel": "Staat elk signaal letterlijk in het bericht (zie tab Codes: bewoording + drempel)? "
+                     "Te veel = code zonder steun in de tekst. Ontbreken = duidelijk vermeld signaal zonder code.",
+    "motivering_klopt": "Gebruikt de motivering alleen feiten uit het bericht? Nee als ze iets verzint of het "
+                        "omgekeerde zegt van wat de ouder schrijft.",
+    "urgentie_signaal": "Past het bericht bij de omschrijving van het zilverniveau (tab Urgentieschaal)? Lijkt "
+                        "inconsistent = past duidelijk beter bij ander niveau (zet welk in opmerking). Twijfel = Kan ik "
+                        "niet beoordelen.",
+    "opmerking": "Verplicht bij ‘Nee - anders’ en ‘Lijkt inconsistent’ (welk niveau en waarom). Anders leeg laten.",
+    "beoordelaar": "Je initialen = handtekening: pas dan telt de rij als gecontroleerd. Zet ze pas als je de rij "
+                   "gelezen hebt, ook als je niets wijzigt.",
+}
 
 
 def codes(lst):
@@ -107,15 +130,21 @@ def main():
     for i, r in enumerate(sample, hr + 1):
         vals = [r["train_id"], r["leeftijd_kind"], r["bericht"], r["urgentie"], codes(r["alarmsymptomen_aanwezig"]),
                 codes(r["alarmsymptomen_afwezig"]), r["voldoende_informatie"], r["motivering"]]
-        for c, v in enumerate(vals + [None] * (len(COLS) - n_given), 1):
+        for c, v in enumerate(vals + [DEFAULTS[k] for k in JUDGE_COLS] + [None, None], 1):
             cell = ws.cell(i, c, v)
             cell.alignment, cell.border = WRAP, BORDER
             if c >= 4:
                 cell.fill = F_PROP if c <= n_given else F_EDIT
     last = hr + len(sample)
-    for k in JUDGE_COLS:
-        letter = openpyxl.utils.get_column_letter(COLS.index(k) + 1)
-        add_list_dv(ws, CHOICES[k], [f"{letter}{hr + 1}:{letter}{last}"])
+    for k in JUDGE_COLS + ["opmerking", "beoordelaar"]:
+        col = COLS.index(k) + 1
+        letter = openpyxl.utils.get_column_letter(col)
+        if k in CHOICES:
+            add_list_dv(ws, CHOICES[k], [f"{letter}{hr + 1}:{letter}{last}"], HELP[k])
+        else:
+            add_prompt_dv(ws, [f"{letter}{hr + 1}:{letter}{last}"], HELP[k])
+        note = HELP[k] + (f"\nKeuzes: {' / '.join(CHOICES[k])}" if k in CHOICES else "")
+        ws.cell(hr, col).comment = Comment(note, "Projectteam", width=320, height=160)
     widths = [12, 11, 60, 11, 26, 22, 11, 40, 20, 16, 18, 18, 30, 12]
     set_widths(ws, widths)
     fit_heights(ws, hr + 1, widths)
