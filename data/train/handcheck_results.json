@@ -1,0 +1,677 @@
+{
+ "processed_at": "2026-12-03T15:59:33.908706+00:00",
+ "file": "review/ingevuld/train_handcontrole.xlsx",
+ "review_type": "project team check (non-clinicians) of data quality and label-text consistency; labels remain silver (LLM), not clinician-reviewed",
+ "n_rows": 120,
+ "rows_match_sample": true,
+ "n_checked": 120,
+ "n_not_checked": 0,
+ "partially_filled_ids": [],
+ "overall": {
+  "bericht_bruikbaar_ok": {
+   "n": 120,
+   "k": 112,
+   "rate": 0.933,
+   "ci95": [
+    0.874,
+    0.966
+   ]
+  },
+  "codes_oordeel_ok": {
+   "n": 120,
+   "k": 65,
+   "rate": 0.542,
+   "ci95": [
+    0.453,
+    0.628
+   ]
+  },
+  "motivering_klopt_ok": {
+   "n": 120,
+   "k": 119,
+   "rate": 0.992,
+   "ci95": [
+    0.954,
+    0.999
+   ]
+  },
+  "urgentie_signaal_ok": {
+   "n": 120,
+   "k": 109,
+   "rate": 0.908,
+   "ci95": [
+    0.843,
+    0.948
+   ]
+  },
+  "all_ok": {
+   "n": 120,
+   "k": 58,
+   "rate": 0.483,
+   "ci95": [
+    0.396,
+    0.572
+   ]
+  },
+  "bericht_bruikbaar_oordelen": {
+   "Ja": 112,
+   "Nee - onrealistisch": 7,
+   "Nee - onduidelijk of tegenstrijdig": 1
+  },
+  "codes_oordeel_oordelen": {
+   "Akkoord": 65,
+   "Beide": 10,
+   "Code(s) te veel": 38,
+   "Code(s) ontbreken": 7
+  },
+  "motivering_klopt_oordelen": {
+   "Ja": 119,
+   "Nee - verzint feiten": 1
+  },
+  "urgentie_signaal_oordelen": {
+   "Consistent": 109,
+   "Lijkt inconsistent": 3,
+   "Kan ik niet beoordelen": 8
+  }
+ },
+ "per_silver_urgency": {
+  "U1": {
+   "bericht_bruikbaar_ok": {
+    "n": 24,
+    "k": 22,
+    "rate": 0.917,
+    "ci95": [
+     0.742,
+     0.977
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 24,
+    "k": 12,
+    "rate": 0.5,
+    "ci95": [
+     0.314,
+     0.686
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 24,
+    "k": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 24,
+    "k": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "all_ok": {
+    "n": 24,
+    "k": 11,
+    "rate": 0.458,
+    "ci95": [
+     0.279,
+     0.649
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 22,
+    "Nee - onrealistisch": 1,
+    "Nee - onduidelijk of tegenstrijdig": 1
+   },
+   "codes_oordeel_oordelen": {
+    "Akkoord": 12,
+    "Beide": 3,
+    "Code(s) ontbreken": 2,
+    "Code(s) te veel": 7
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 24
+   },
+   "urgentie_signaal_oordelen": {
+    "Consistent": 24
+   }
+  },
+  "U2": {
+   "bericht_bruikbaar_ok": {
+    "n": 24,
+    "k": 23,
+    "rate": 0.958,
+    "ci95": [
+     0.798,
+     0.993
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 24,
+    "k": 13,
+    "rate": 0.542,
+    "ci95": [
+     0.351,
+     0.721
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 24,
+    "k": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 24,
+    "k": 22,
+    "rate": 0.917,
+    "ci95": [
+     0.742,
+     0.977
+    ]
+   },
+   "all_ok": {
+    "n": 24,
+    "k": 12,
+    "rate": 0.5,
+    "ci95": [
+     0.314,
+     0.686
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 23,
+    "Nee - onrealistisch": 1
+   },
+   "codes_oordeel_oordelen": {
+    "Akkoord": 13,
+    "Code(s) te veel": 6,
+    "Beide": 3,
+    "Code(s) ontbreken": 2
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 24
+   },
+   "urgentie_signaal_oordelen": {
+    "Consistent": 22,
+    "Lijkt inconsistent": 2
+   }
+  },
+  "U3": {
+   "bericht_bruikbaar_ok": {
+    "n": 24,
+    "k": 22,
+    "rate": 0.917,
+    "ci95": [
+     0.742,
+     0.977
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 24,
+    "k": 7,
+    "rate": 0.292,
+    "ci95": [
+     0.149,
+     0.492
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 24,
+    "k": 23,
+    "rate": 0.958,
+    "ci95": [
+     0.798,
+     0.993
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 24,
+    "k": 16,
+    "rate": 0.667,
+    "ci95": [
+     0.467,
+     0.82
+    ]
+   },
+   "all_ok": {
+    "n": 24,
+    "k": 4,
+    "rate": 0.167,
+    "ci95": [
+     0.067,
+     0.359
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 22,
+    "Nee - onrealistisch": 2
+   },
+   "codes_oordeel_oordelen": {
+    "Code(s) ontbreken": 3,
+    "Beide": 4,
+    "Akkoord": 7,
+    "Code(s) te veel": 10
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 23,
+    "Nee - verzint feiten": 1
+   },
+   "urgentie_signaal_oordelen": {
+    "Kan ik niet beoordelen": 7,
+    "Consistent": 16,
+    "Lijkt inconsistent": 1
+   }
+  },
+  "U4": {
+   "bericht_bruikbaar_ok": {
+    "n": 24,
+    "k": 23,
+    "rate": 0.958,
+    "ci95": [
+     0.798,
+     0.993
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 24,
+    "k": 14,
+    "rate": 0.583,
+    "ci95": [
+     0.388,
+     0.755
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 24,
+    "k": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 24,
+    "k": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "all_ok": {
+    "n": 24,
+    "k": 14,
+    "rate": 0.583,
+    "ci95": [
+     0.388,
+     0.755
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 23,
+    "Nee - onrealistisch": 1
+   },
+   "codes_oordeel_oordelen": {
+    "Akkoord": 14,
+    "Code(s) te veel": 10
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 24
+   },
+   "urgentie_signaal_oordelen": {
+    "Consistent": 24
+   }
+  },
+  "U5": {
+   "bericht_bruikbaar_ok": {
+    "n": 24,
+    "k": 22,
+    "rate": 0.917,
+    "ci95": [
+     0.742,
+     0.977
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 24,
+    "k": 19,
+    "rate": 0.792,
+    "ci95": [
+     0.595,
+     0.908
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 24,
+    "k": 24,
+    "rate": 1.0,
+    "ci95": [
+     0.862,
+     1.0
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 24,
+    "k": 23,
+    "rate": 0.958,
+    "ci95": [
+     0.798,
+     0.993
+    ]
+   },
+   "all_ok": {
+    "n": 24,
+    "k": 17,
+    "rate": 0.708,
+    "ci95": [
+     0.508,
+     0.851
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 22,
+    "Nee - onrealistisch": 2
+   },
+   "codes_oordeel_oordelen": {
+    "Akkoord": 19,
+    "Code(s) te veel": 5
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 24
+   },
+   "urgentie_signaal_oordelen": {
+    "Consistent": 23,
+    "Kan ik niet beoordelen": 1
+   }
+  }
+ },
+ "per_reviewer": {
+  "LL": {
+   "bericht_bruikbaar_ok": {
+    "n": 60,
+    "k": 54,
+    "rate": 0.9,
+    "ci95": [
+     0.799,
+     0.953
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 60,
+    "k": 27,
+    "rate": 0.45,
+    "ci95": [
+     0.331,
+     0.575
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 60,
+    "k": 59,
+    "rate": 0.983,
+    "ci95": [
+     0.911,
+     0.997
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 60,
+    "k": 57,
+    "rate": 0.95,
+    "ci95": [
+     0.863,
+     0.983
+    ]
+   },
+   "all_ok": {
+    "n": 60,
+    "k": 22,
+    "rate": 0.367,
+    "ci95": [
+     0.256,
+     0.493
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 54,
+    "Nee - onrealistisch": 5,
+    "Nee - onduidelijk of tegenstrijdig": 1
+   },
+   "codes_oordeel_oordelen": {
+    "Code(s) te veel": 26,
+    "Akkoord": 27,
+    "Beide": 3,
+    "Code(s) ontbreken": 4
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 59,
+    "Nee - verzint feiten": 1
+   },
+   "urgentie_signaal_oordelen": {
+    "Consistent": 57,
+    "Kan ik niet beoordelen": 3
+   }
+  },
+  "MD": {
+   "bericht_bruikbaar_ok": {
+    "n": 60,
+    "k": 58,
+    "rate": 0.967,
+    "ci95": [
+     0.886,
+     0.991
+    ]
+   },
+   "codes_oordeel_ok": {
+    "n": 60,
+    "k": 38,
+    "rate": 0.633,
+    "ci95": [
+     0.507,
+     0.744
+    ]
+   },
+   "motivering_klopt_ok": {
+    "n": 60,
+    "k": 60,
+    "rate": 1.0,
+    "ci95": [
+     0.94,
+     1.0
+    ]
+   },
+   "urgentie_signaal_ok": {
+    "n": 60,
+    "k": 52,
+    "rate": 0.867,
+    "ci95": [
+     0.758,
+     0.931
+    ]
+   },
+   "all_ok": {
+    "n": 60,
+    "k": 36,
+    "rate": 0.6,
+    "ci95": [
+     0.474,
+     0.714
+    ]
+   },
+   "bericht_bruikbaar_oordelen": {
+    "Ja": 58,
+    "Nee - onrealistisch": 2
+   },
+   "codes_oordeel_oordelen": {
+    "Akkoord": 38,
+    "Beide": 7,
+    "Code(s) te veel": 12,
+    "Code(s) ontbreken": 3
+   },
+   "motivering_klopt_oordelen": {
+    "Ja": 60
+   },
+   "urgentie_signaal_oordelen": {
+    "Consistent": 52,
+    "Lijkt inconsistent": 3,
+    "Kan ik niet beoordelen": 5
+   }
+  }
+ },
+ "ids_bericht_onbruikbaar": [
+  "train-1963",
+  "train-1492",
+  "train-0099",
+  "train-0167",
+  "train-1934",
+  "train-0735",
+  "train-1253",
+  "train-0617"
+ ],
+ "ids_codes_niet_akkoord": [
+  "train-0831",
+  "train-0569",
+  "train-0952",
+  "train-0776",
+  "train-1438",
+  "train-0419",
+  "train-1871",
+  "train-2029",
+  "train-1408",
+  "train-0882",
+  "train-1429",
+  "train-1074",
+  "train-1703",
+  "train-0683",
+  "train-0396",
+  "train-0513",
+  "train-2183",
+  "train-0451",
+  "train-1275",
+  "train-1492",
+  "train-0181",
+  "train-0902",
+  "train-0371",
+  "train-0099",
+  "train-1833",
+  "train-1048",
+  "train-1114",
+  "train-1185",
+  "train-1236",
+  "train-0900",
+  "train-0612",
+  "train-1463",
+  "train-1853",
+  "train-1141",
+  "train-0203",
+  "train-1295",
+  "train-0964",
+  "train-1290",
+  "train-0735",
+  "train-0355",
+  "train-0879",
+  "train-1483",
+  "train-1679",
+  "train-1837",
+  "train-1630",
+  "train-0336",
+  "train-0501",
+  "train-0200",
+  "train-0534",
+  "train-0073",
+  "train-1563",
+  "train-0175",
+  "train-0999",
+  "train-0740",
+  "train-1987"
+ ],
+ "ids_motivering_niet_ok": [
+  "train-1630"
+ ],
+ "ids_voor_pediater": [
+  "train-0569",
+  "train-0952",
+  "train-0776",
+  "train-1963",
+  "train-1074",
+  "train-0683",
+  "train-1400",
+  "train-2183",
+  "train-0099",
+  "train-1559",
+  "train-0999"
+ ],
+ "comments": {
+  "train-0831": "[Claude] A02 te veel: korte snelle ademhaling = A03 (ontbreekt), geen intrekkingen/kreunen.",
+  "train-0569": "[Claude] A23 te veel: piepen bij uitademing is geen stridor, geen slikprobleem. Urgentie: blauwe lippen + toenemende ademnood lijkt U1 (cf. U1-voorbeeld 'lippen zien blauw'). Ook vreemd: 'drinkt heel goed' terwijl blauw.",
+  "train-0952": "[Claude] A08 ontbreekt ('schokjes in haar armpjes'), evt. A01 ('valt bijna in slaap tijdens spelen'). Mogelijke stuip + sufheid: U2?",
+  "train-0776": "[Claude] A05 te veel: niets over wegdrukken, 'klein beetje verhoogd'. A11 ontbreekt (3 weken, 'wil niet echt drinken'). Neonaat met slecht drinken: U2?",
+  "train-1438": "[Claude] A17 en A19 te veel (geen braaksel/ontlasting, geen hoofdletsel). A15 ontbreekt ('arm beweegt niet goed').",
+  "train-0419": "[Claude] A19 te veel: val op knie, geen hoofdletsel. A15 ontbreekt (knie gezwollen, moeite met lopen).",
+  "train-1871": "[Claude] A10 te veel: geen uitdrogingsteken uit de lijst vermeld (enkel 'houdt niks binnen').",
+  "train-2029": "[Claude] A05 te veel: niets over wegdrukken. Motivering bevat Engels woord 'seems'.",
+  "train-1408": "[Claude] A02 te veel: 'piept wat' is geen kreunen/intrekkingen/neusvleugelen.",
+  "train-0882": "[Claude] A10 te veel ('verliest snel water' is geen teken uit de lijst). A11 ontbreekt (2 maanden, 'drinkt bijna niks').",
+  "train-1429": "[Claude] A19 te veel: geen alarmkenmerk (wakker, geen braken). Afwezig-lijst: A02, A04, A20–A23 niet ontkend in het bericht.",
+  "train-1963": "[Claude] Baby van 2 maanden die een stukje rammelaar afbijt en 'gewoon verder speelt' past niet bij de leeftijd. Ingeslikt voorwerp als U5?",
+  "train-1074": "[Claude] A02 te veel: hoest + piepen/sissen, geen intrekkingen/kreunen/neusvleugelen. Zonder ademnoodtekens past U3 beter dan U2. Afwezig A11 tegenstrijdig met 'minder dan gewoonlijk'.",
+  "train-1703": "[Claude] A16 en A17 te veel: geen groen braken of bloed vermeld.",
+  "train-0683": "[Claude] A05 ontbreekt? 'rode vlekjes ... die drukken niet in' (= niet wegdrukbaar?) + 39,5 koorts. A18 te veel (geen pijn vermeld). Koorts + niet-wegdrukbare vlekjes lijkt U1/U2. Motivering negeert 'drukken niet in'.",
+  "train-0396": "[Claude] A02 te veel: snelle oppervlakkige ademhaling = A03 (ontbreekt). A10 te veel (geen uitdrogingsteken). A12 ontbreekt ('week geluidje').",
+  "train-0513": "[Claude] A04 en A18 te veel: geen bleekheid of pijn vermeld. Motivering overdrijft ('hevige piepende ademhaling' vs 'wat piepend').",
+  "train-1400": "[Claude] Zuigeling 2 maanden, 6 uur ontroostbaar krijsen + trillen: U2? 'mijn dochter haar kleindochter' klopt niet (achterkleinkind).",
+  "train-2183": "[Claude] A13/A01 ontbreekt ('heel sloom'). Zuigeling met hevige buikpijn + sloom; handleiding: hevige pijn meestal U2.",
+  "train-0451": "[Claude] Enkel afwezig-lijst: A02, A04, A10, A17 niet ontkend in het bericht.",
+  "train-1275": "[Claude] Enkel afwezig-lijst: A17 en A10 niet ontkend ('geen diarree' ≠ geen bloed). Typfout motivering 'niet-dringernde'.",
+  "train-1492": "[Claude] Baby van 2 maanden 'speelt met' een batterij: past niet bij leeftijd. A21 ontbreekt (ingeslikte (knoopcel)batterij).",
+  "train-0181": "[Claude] Enkel afwezig-lijst: A04 niet ontkend ('geen uitslag' past eerder bij A05).",
+  "train-0902": "[Claude] A10 te veel: geen uitdrogingsteken vermeld.",
+  "train-0371": "[Claude] A16 te veel: niet vermeld dat het braaksel groen is.",
+  "train-0099": "[Claude] Baby van 3 weken die perenpap kreeg: onrealistisch. A05 te veel (bultjes, niets over wegdrukken); A20 ontbreekt? (gezwollen gezicht na nieuw voedsel).",
+  "train-1833": "[Claude] A16 te veel: niet vermeld dat het braaksel groen is.",
+  "train-0167": "[Claude] 'wordt blauw' na hap banaan maar 'drinkt ook nog wel normaal' is tegenstrijdig; 'mondje helemaal dicht' onduidelijk (verslikking of zwelling?).",
+  "train-1048": "[Claude] A23 te veel: piepend geluid, geen gierend inademen/kwijlen/slikprobleem.",
+  "train-1114": "[Claude] A04 te veel: 'huid voelt koud' is geen bleek/grauw/gemarmerd/blauw.",
+  "train-1185": "[Claude] A05 te veel: niets over wegdrukken (anders zou U4 bij koorts + petechiën niet kloppen).",
+  "train-1236": "[Claude] A16 en A10 te veel: geen groen braken of uitdrogingsteken uit de lijst ('duizelig' staat er niet in).",
+  "train-0900": "[Claude] Enkel afwezig-lijst: A10 en A17 niet ontkend.",
+  "train-0612": "[Claude] A23 ontbreekt: 'fluitend geluid als ze inademt' ≈ gierend inademen.",
+  "train-1463": "[Claude] A05 te veel: niets over wegdrukken. Afwezig A18 niet ontkend.",
+  "train-1853": "[Claude] A10 te veel: geen uitdrogingsteken vermeld.",
+  "train-1141": "[Claude] A16 te veel (niet groen). A13 ontbreekt ('heel lusteloos').",
+  "train-1934": "[Claude] Grootouder die een rood trommelvlies met pus erachter ziet: onrealistisch.",
+  "train-0203": "[Claude] A10 en A16 te veel: enkel angst voor uitdroging, geen groen braken.",
+  "train-1295": "[Claude] Enkel afwezig-lijst: A10, A17, A18 niet ontkend.",
+  "train-0964": "[Claude] A14 te veel: koorts 'sinds gisteren', niet ≥5 dagen. Afwezig A17 niet ontkend.",
+  "train-1290": "[Claude] A02 te veel: kreunt bij beweging van de pijn, niet bij ademhaling.",
+  "train-0735": "[Claude] Baby van 3 weken die een koekje kreeg: onrealistisch. A05 te veel (niets over wegdrukken).",
+  "train-0355": "[Claude] A10 te veel: geen uitdrogingsteken uit de lijst (enkel waterdunne diarree).",
+  "train-0879": "[Claude] A05 te veel: niets over wegdrukken.",
+  "train-1483": "[Claude] A09 te veel: 'heel heet' zonder gemeten temperatuur (drempel vraagt meting ≥38 °C).",
+  "train-1679": "[Claude] A10 en A16 te veel: geen uitdrogingsteken of groen braken vermeld.",
+  "train-1559": "[Claude] Peuter kronkelt van buikpijn, huilt onophoudelijk, spuugt alles terug; handleiding: hevige pijn meestal U2.",
+  "train-1837": "[Claude] A17 te veel: geen bloed vermeld.",
+  "train-1630": "[Claude] A14 te veel en motivering fout: koorts 'sinds gisteren', niet >5 dagen. 'langs kommetje' is verminkt.",
+  "train-0336": "[Claude] A05 te veel: niets over wegdrukken. Afwezig A17 niet ontkend.",
+  "train-0501": "[Claude] A02 te veel: 'soms een beetje piepen' is geen ernstige ademnood.",
+  "train-1253": "[Claude] Baby van 3 weken die 'speelt en lacht zoals gewoonlijk': past niet bij de leeftijd.",
+  "train-0200": "[Claude] A17 te veel: geen bloed vermeld.",
+  "train-0534": "[Claude] A15 ontbreekt: knie gezwollen, wil er niet op lopen.",
+  "train-0617": "[Claude] Baby van 2 maanden die aan een boterham trekt en een stukje inslikt: past niet bij de leeftijd.",
+  "train-0073": "[Claude] A02 te veel (hijgen/snelle ademhaling = A03, ontbreekt); A17 te veel (geen bloed). A23 ontbreekt ('slikt bijna ni meer').",
+  "train-1563": "[Claude] A13 ontbreekt: 'sufker', 'reageert niet direct op geluiden'.",
+  "train-0175": "[Claude] A01 ontbreekt? 'begint verward te raken'.",
+  "train-0999": "[Claude] A10 en A16 te veel. Zuigeling met harde buik, hevige pijn en veel braken; handleiding: hevige pijn meestal U2.",
+  "train-0740": "[Claude] A16 te veel: niet vermeld dat het braaksel groen is.",
+  "train-1987": "[Claude] A05 te veel: niets over wegdrukken."
+ },
+ "note": "Rates with 95% Wilson intervals. Judgements were pre-filled with 'all fine'; a row counts as checked only with the reviewer's initials. Unchecked rows are excluded, never counted as approval. Nothing is removed from data/train/train_final.jsonl by this script."
+}

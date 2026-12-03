@@ -14,6 +14,7 @@ Nothing is removed from the training set here.
 import argparse
 import json
 import math
+import os
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -73,7 +74,7 @@ def main():
         by_level[r["urgentie (zilver)"]].append(r)
         by_reviewer[r["beoordelaar"] or "onbekend"].append(r)
     out = {
-        "processed_at": datetime.now(timezone.utc).isoformat(), "file": str(args.file),
+        "processed_at": datetime.now(timezone.utc).isoformat(), "file": os.path.relpath(args.file, ROOT),
         "review_type": "project team check (non-clinicians) of data quality and label-text consistency; "
                        "labels remain silver (LLM), not clinician-reviewed",
         "n_rows": len(rows), "rows_match_sample": sorted(r["train_id"] for r in rows) == sorted(sample_ids),
