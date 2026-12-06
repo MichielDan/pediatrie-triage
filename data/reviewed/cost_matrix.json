@@ -1,0 +1,47 @@
+{
+ "costs": [
+  [
+   0,
+   40,
+   70,
+   90,
+   100
+  ],
+  [
+   5,
+   0,
+   30,
+   60,
+   90
+  ],
+  [
+   10,
+   5,
+   0,
+   20,
+   70
+  ],
+  [
+   15,
+   10,
+   5,
+   0,
+   15
+  ],
+  [
+   15,
+   15,
+   10,
+   5,
+   0
+  ]
+ ],
+ "status": "Aanpassen",
+ "changed_from_proposal": [
+  "U2->U5: 80 -> 90",
+  "U3->U5: 40 -> 70"
+ ],
+ "opmerking": null,
+ "source": "review/ingevuld/triage_pediater_1.xlsx",
+ "processed_at": "2026-12-06T19:01:04.118815+00:00"
+}
