@@ -56,7 +56,8 @@ TEST_FIELDS = ("test_id", "leeftijd_kind", "beschrijving_ouder", "is_blind_share
 PREDICT = ["main.py", "--stages", "eval", "--final", "--predict-only", "--dev"]  # dev (48 pediatrician-reviewed) is scored directly
 TEST_JOBS = {"test-a": [["main.py", "--stages", "zeroshot", "--final", "--predict-only", "--dev"], PREDICT,
                         PREDICT + ["--grpo-name", "grpo_v2"]],
-             "test-b": [PREDICT + ["--sft-name", "sft_1ep", "--grpo-name", "grpo_v2_1ep"]]}
+             "test-b": [PREDICT + ["--sft-name", "sft_1ep", "--grpo-name", "grpo_v2_1ep"],
+                        PREDICT + ["--grpo-name", "grpo_v2", "--seeds", "1"]]}  # grpo_v2 seed 1 came after test-a
 KAGGLE = shutil.which("kaggle") or str(Path(sys.executable).parent / "kaggle")
 ALLOWED_TEST_MENTIONS = {"CLAUDE.md", "review/README.md"}
 RUN_FILES = ("adapter_config.json", "adapter_model.safetensors", "stack.json", "train_info.json")  # upload --with-runs
