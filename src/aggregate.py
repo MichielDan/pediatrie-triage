@@ -1,7 +1,8 @@
 """Aggregate evaluation results over seeds and compare systems with a paired bootstrap.
 
 Usage: python src/aggregate.py --split test [--compare grpo:sft sft:zeroshot grpo:zeroshot]
-System = metrics-file name without its `_s<seed>` suffix (sft_s1, sft_s2, sft_s3 -> sft).
+System = metrics-file name without its `_s<seed>` suffix (sft_s1, sft_s2, sft_s3 -> sft). A side of --compare may also
+be one run (grpo_v2_s1:sft_s1), for a single-seed run paired with the same seed's model.
 Outputs results/<split>/summary.json, summary.csv (mean, sd over seeds per subset) and comparisons.csv.
 Paired comparison per subset (metrics.paired_bootstrap): mean cost, U1-U2 under-triage (+ relative change),
 over-triage, linear weighted kappa and accuracy, a minus b, with a case-level bootstrap CI over all seeds.
@@ -39,7 +40,11 @@ def load_runs(pred_files, subset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", required=True)
-    ap.add_argument("--compare", nargs="*", default=["grpo:sft", "sft:zeroshot", "grpo:zeroshot"])
+    # pairs whose systems are missing are skipped; the grpo_v2* / sft_1ep pairs are the post-hoc GRPO variant
+    ap.add_argument("--compare", nargs="*", default=["grpo:sft", "sft:zeroshot", "grpo:zeroshot",
+                                                      "grpo_v2_1ep:sft_1ep", "grpo_v2_1ep:sft", "grpo_v2_1ep:grpo",
+                                                      "sft_1ep:sft", "grpo_v2_s1:sft_s1", "grpo_v2_s1:grpo_s1",
+                                                      "grpo_v2:sft", "grpo_v2:grpo"])
     ap.add_argument("--costs")
     ap.add_argument("--n-boot", type=int, default=1000)
     args = ap.parse_args()
@@ -66,15 +71,22 @@ def main():
             csv_rows.append({"system": system, "subset": sub, "n_runs": len(by_run), "n": agg["n"],
                              **{f"{k}_{s}": round(agg[k][s], 4) for k in SCALARS if k in agg for s in ("mean", "sd")}})
 
+    def pick(x):
+        """Run names of a system, or the one run x itself."""
+        if x in runs:
+            return list(runs[x])
+        return [x] if x in runs.get(system_of(x), {}) else None
+
     for pair in args.compare:
-        a, b = pair.split(":")
-        if a not in runs or b not in runs:
+        name_a, name_b = pair.split(":")
+        a, b = pick(name_a), pick(name_b)
+        if not a or not b:
             continue
         res = {}
-        for sub in next(iter(runs[a].values()))["metrics"]:
-            res[sub] = paired_bootstrap(load_runs([d / f"{n}.predictions.jsonl" for n in runs[a]], sub),
-                                        load_runs([d / f"{n}.predictions.jsonl" for n in runs[b]], sub), costs, args.n_boot)
-        summary["comparisons"][f"{a}-{b}"] = res
+        for sub in runs[system_of(a[0])][a[0]]["metrics"]:
+            res[sub] = paired_bootstrap(load_runs([d / f"{n}.predictions.jsonl" for n in a], sub),
+                                        load_runs([d / f"{n}.predictions.jsonl" for n in b], sub), costs, args.n_boot)
+        summary["comparisons"][f"{name_a}-{name_b}"] = res
 
     json.dump(summary, open(d / "summary.json", "w"), indent=1)
     if csv_rows:

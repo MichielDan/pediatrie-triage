@@ -2,7 +2,7 @@
 
 Usage:
   python src/evaluate.py --model runs/grpo/seed1 --name grpo_s1 --split silver_val
-  python src/evaluate.py --model Qwen/Qwen3-1.7B --name zeroshot --split dev
+  python src/evaluate.py --model Qwen/Qwen3.5-0.8B --name zeroshot --split dev
   python src/evaluate.py --model Qwen/Qwen3-8B --load-4bit --name ref8b4bit --split test --final
   python src/evaluate.py --rescore --name grpo_s1 --split test --final     # score existing predictions only
 --model is an HF id (zero-shot) or a run directory with stack.json. Greedy decoding, same prompt for all systems.

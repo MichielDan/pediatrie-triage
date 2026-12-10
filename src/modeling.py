@@ -19,10 +19,24 @@ def rel(path):
     return str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p)
 
 
+def cuda_bf16():
+    """Native bf16 (Ampere or newer). Older GPUs such as Kaggle's T4/P100 only emulate bf16, which is slow."""
+    return torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8
+
+
 def dtype():
-    if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
-        return torch.bfloat16
-    return torch.float16 if torch.cuda.is_available() else torch.float32
+    """Weight dtype: bf16 on Ampere+ CUDA and on the Mac GPU (halves memory); fp32 on older CUDA (T4/P100), where
+    training then runs in fp16 mixed precision (amp_flags) instead of risking fp16 overflow in the weights; fp32 on CPU."""
+    if torch.cuda.is_available():
+        return torch.bfloat16 if cuda_bf16() else torch.float32
+    return torch.bfloat16 if torch.backends.mps.is_available() else torch.float32
+
+
+def amp_flags():
+    """Trainer mixed-precision flags: CUDA only (bf16 on Ampere+, fp16 autocast on older GPUs).
+    On MPS the weights are already bf16 and LoRA stays fp32 (peft)."""
+    cuda = torch.cuda.is_available()
+    return {"bf16": cuda and cuda_bf16(), "fp16": cuda and not cuda_bf16()}
 
 
 def load_tokenizer(base):
@@ -34,15 +48,24 @@ def load_tokenizer(base):
 
 def load_base(base, load_4bit=False):
     kw = {"dtype": dtype()}
-    if load_4bit:
+    if load_4bit:  # inference only (the zero-shot reference): half precision is fine there
+        half = torch.bfloat16 if cuda_bf16() else torch.float16
+        kw["dtype"] = half
         from transformers import BitsAndBytesConfig
         kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                                       bnb_4bit_compute_dtype=dtype(), bnb_4bit_use_double_quant=True)
+                                                       bnb_4bit_compute_dtype=half, bnb_4bit_use_double_quant=True)
         kw["device_map"] = "auto"
-    model = AutoModelForCausalLM.from_pretrained(base, **kw)
-    if not load_4bit and torch.cuda.is_available():
-        model = model.to("cuda")
-    return model
+    else:
+        kw["device_map"] = {"": device()}  # load straight onto the GPU: no second full copy in CPU memory
+    # For Qwen3.5 (a vision-language checkpoint) this loads only the text model (Qwen3_5ForCausalLM).
+    return AutoModelForCausalLM.from_pretrained(base, **kw)
+
+
+def device():
+    """CUDA if present, else Apple-silicon GPU (MPS, bf16 weights), else CPU."""
+    if torch.cuda.is_available():
+        return "cuda"
+    return "mps" if torch.backends.mps.is_available() else "cpu"
 
 
 def merge_adapters(model, adapter_dirs):

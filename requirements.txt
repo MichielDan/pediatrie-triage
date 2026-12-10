@@ -17,6 +17,7 @@ pandas==3.1.2
 openpyxl==3.1.5
 tqdm==4.70.1
 pytest==9.2.0
+rich==15.0.0
 # 4-bit loading of the <=8B zero-shot reference (evaluate.py --load-4bit); CUDA only, not tested on the Mac.
 bitsandbytes==0.50.2; sys_platform == "linux"
 # Optional, faster GRPO generation (train_grpo.py --vllm): pip install vllm (pick the version matching torch 2.15).

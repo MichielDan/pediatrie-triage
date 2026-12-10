@@ -9,15 +9,15 @@ import json
 import sys
 from pathlib import Path
 
-import torch
 from datasets import Dataset
 from peft import LoraConfig
 from trl import GRPOConfig, GRPOTrainer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from modeling import ROOT, dtype, load_base, load_tokenizer, merge_adapters, read_stack, write_stack  # noqa: E402
+from live_log import LiveLog  # noqa: E402
+from modeling import ROOT, amp_flags, load_base, load_tokenizer, merge_adapters, read_stack, write_stack  # noqa: E402
 from reward import cost_source, load_costs, trl_reward_funcs  # noqa: E402
-from train_sft import LORA_TARGETS  # noqa: E402
+from train_sft import LORA_TARGETS, grad_ckpt  # noqa: E402
 from triage_task import PROMPT_VERSION, load_train_split, render_prompt  # noqa: E402
 
 
@@ -39,12 +39,21 @@ def main():
     ap.add_argument("--num-generations", type=int, default=8)
     ap.add_argument("--batch", type=int, default=16, help="completions per device per step (multiple of num-generations)")
     ap.add_argument("--grad-accum", type=int, default=4)
+    ap.add_argument("--generation-batch", type=int, default=0,
+                    help="answers generated at once (multiple of --batch and --num-generations); 0 = batch x grad-accum")
+    ap.add_argument("--scale-rewards", choices=["group", "batch", "none"], default="group",
+                    help="advantage scaling: group = divide by each prompt group's reward sd (TRL default, main run); "
+                         "batch = by the whole batch's sd, so groups that differ only in the small alarm reward get "
+                         "small advantages; none = no scaling (Dr. GRPO)")
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--max-completion-length", type=int, default=256)
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--lora-alpha", type=int, default=32)
     ap.add_argument("--vllm", action="store_true", help="generate with vLLM (colocate mode) if installed")
     ap.add_argument("--max-steps", type=int, default=-1, help="smoke tests only")
+    ap.add_argument("--grad-checkpointing", choices=["auto", "on", "off"], default="auto",
+                    help="auto = on with CUDA only; on saves memory on the Mac (MPS)")
+    ap.add_argument("--logging-steps", type=int, default=5)
     args = ap.parse_args()
     out = Path(args.out or ROOT / f"runs/grpo/seed{args.seed}")
     out.mkdir(parents=True, exist_ok=True)
@@ -62,18 +71,21 @@ def main():
     cfg = GRPOConfig(
         output_dir=str(out), seed=args.seed, num_train_epochs=args.epochs, max_steps=args.max_steps,
         learning_rate=args.lr, lr_scheduler_type="constant_with_warmup", warmup_steps=0.03, beta=args.beta,
+        scale_rewards=args.scale_rewards,
         num_generations=args.num_generations, per_device_train_batch_size=args.batch,
         gradient_accumulation_steps=args.grad_accum, temperature=args.temperature,
+        **({"generation_batch_size": args.generation_batch} if args.generation_batch else {}),
         max_completion_length=args.max_completion_length, reward_weights=args.reward_weights,
-        bf16=dtype() == torch.bfloat16, fp16=dtype() == torch.float16,
-        gradient_checkpointing=torch.cuda.is_available(), use_vllm=args.vllm,
+        **amp_flags(),
+        gradient_checkpointing=grad_ckpt(args.grad_checkpointing), use_vllm=args.vllm,
         **({"vllm_mode": "colocate"} if args.vllm else {}),
-        save_strategy="no", logging_steps=5, log_completions=True, report_to="none",
+        save_strategy="no", logging_steps=args.logging_steps, log_completions=True, report_to="none",
     )
     lora = LoraConfig(r=args.lora_r, lora_alpha=args.lora_alpha, lora_dropout=0.05, target_modules=LORA_TARGETS,
                       task_type="CAUSAL_LM")
     trainer = GRPOTrainer(model=model, reward_funcs=trl_reward_funcs(costs), args=cfg,
-                          train_dataset=to_dataset(train, tok), processing_class=tok, peft_config=lora)
+                          train_dataset=to_dataset(train, tok), processing_class=tok, peft_config=lora,
+                          callbacks=[LiveLog(out / "live.jsonl", "grpo", args.seed)])
     trainer.train()
     trainer.save_model(str(out))
     write_stack(out, base, merge_first=[ROOT / d for d in sft_chain])

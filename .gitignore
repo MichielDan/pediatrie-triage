@@ -35,3 +35,7 @@ __pycache__/
 .env
 .DS_Store
 ~$*.xlsx
+
+# --- CLI ---
+.cli_config.json
+kaggle_runs/
