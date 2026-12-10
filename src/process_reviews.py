@@ -4,6 +4,7 @@ Usage:
   python src/process_reviews.py --p1 review/ingevuld/triage_pediater_1.xlsx \
       --p2 review/ingevuld/triage_pediater_2.xlsx --dev review/ingevuld/dev_pediater.xlsx
   python src/process_reviews.py --p1 review/ingevuld/triage_pediater_1.xlsx --costs-only   # cost matrix only
+  python src/process_reviews.py --p1 review/ingevuld/triage_pediater_1.xlsx   # before p2: blind-50 stays open
 
 Rules (see README):
 - A blank review status is never approval; the row is reported as `niet_beoordeeld`.
@@ -223,11 +224,11 @@ def main():
     if args.costs_only:
         return
     if not args.p2:
-        sys.exit("--p2 is required unless --costs-only")
+        print("No --p2: the blind-50 keep only rating p1 and get no reference label; agreement is not computed.")
     test_meta = {m["test_id"]: m for m in json.load(open(ROOT / "data/test_metadata.json"))["cases"]}
     flags, test_out, blind = [], {}, {}
     p1 = {r["test_id"]: r for r in read_sheet(args.p1, "Testset_200")}
-    p2 = {r["test_id"]: r for r in read_sheet(args.p2, "Testset_50_Blind")}
+    p2 = {r["test_id"]: r for r in read_sheet(args.p2, "Testset_50_Blind")} if args.p2 else {}
     for cid, meta in test_meta.items():
         row = p1.get(cid)
         if row is None:

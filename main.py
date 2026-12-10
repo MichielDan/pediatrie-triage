@@ -4,6 +4,8 @@ Usage:
   python main.py                                   # everything, evaluated on silver_val (+ dev once reviewed)
   python main.py --stages sft grpo --seeds 1       # a subset of stages / seeds
   python main.py --stages eval aggregate --final   # final run: adds the test set
+  python main.py --stages zeroshot eval --final --predict-only   # test predictions now (GPU), no gold needed;
+                                                   # the same command without --predict-only later only rescores (CPU)
   python main.py --sft-name sft_1ep --sft-args "--epochs 1" --grpo-name grpo_v2_1ep --grpo-args "--beta 0.04"
                                                    # a variant under its own names: runs/<name>/seed<n>, <name>_s<n>
 GRPO only runs once data/reviewed/cost_matrix.json (pediatrician-approved) exists, unless --proposal-costs.
@@ -43,6 +45,8 @@ def main():
     ap.add_argument("--stages", nargs="+", default=STAGES, choices=STAGES)
     ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3])
     ap.add_argument("--final", action="store_true", help="also evaluate on the test set")
+    ap.add_argument("--predict-only", action="store_true",
+                    help="with --final: write test predictions without scoring (gold not needed yet), no aggregate")
     ap.add_argument("--dev", action="store_true", help="also evaluate on dev (needs data/reviewed/dev_reviewed.json)")
     ap.add_argument("--costs", help="JSON 5x5 cost matrix (default: data/reviewed/cost_matrix.json, see reward.py)")
     ap.add_argument("--proposal-costs", action="store_true",
@@ -91,12 +95,23 @@ def main():
             systems += [(ROOT / f"runs/{args.sft_name}/seed{seed}", f"{args.sft_name}_s{seed}", [])]
             if "grpo" in args.stages or (ROOT / f"runs/{args.grpo_name}/seed{seed}/stack.json").exists():
                 systems += [(ROOT / f"runs/{args.grpo_name}/seed{seed}", f"{args.grpo_name}_s{seed}", [])]
+    if args.predict_only and not args.final:
+        sys.exit("--predict-only needs --final (it is for the test set)")
     for split in splits:
+        test = split == "test"
         for model, name, flags in systems:
-            if not done(ROOT / f"results/{split}/{name}.metrics.json"):
+            res = ROOT / f"results/{split}"
+            if test and args.predict_only:
+                if not done(res / f"{name}.predictions.jsonl"):
+                    job("eval", SRC / "evaluate.py", "--model", model, "--name", name, "--split", split, *flags,
+                        "--final", "--predict-only", *extra["eval"], name=name, split=split)
+            elif test and not args.force and (res / f"{name}.predictions.jsonl").exists():
+                job("eval", SRC / "evaluate.py", "--rescore", "--name", name, "--split", split, *cost_args, "--final",
+                    name=name, split=split)  # predictions made earlier: score against the current gold (CPU)
+            elif not done(res / f"{name}.metrics.json"):
                 job("eval", SRC / "evaluate.py", "--model", model, "--name", name, "--split", split, *flags, *cost_args,
-                    *(["--final"] if split == "test" else []), *extra["eval"], name=name, split=split)
-        if "aggregate" in args.stages:
+                    *(["--final"] if test else []), *extra["eval"], name=name, split=split)
+        if "aggregate" in args.stages and not (test and args.predict_only):
             job("aggregate", SRC / "aggregate.py", "--split", split, *cost_args, split=split)
 
     print("PLAN " + json.dumps([{k: v for k, v in j.items() if k != "cmd"} for j in jobs]), flush=True)

@@ -5,6 +5,8 @@ Usage:
   python src/evaluate.py --model Qwen/Qwen3.5-0.8B --name zeroshot --split dev
   python src/evaluate.py --model Qwen/Qwen3-8B --load-4bit --name ref8b4bit --split test --final
   python src/evaluate.py --rescore --name grpo_s1 --split test --final     # score existing predictions only
+  python src/evaluate.py --model runs/grpo/seed1 --name grpo_s1 --split test --final --predict-only
+                                       # all 200 test cases, no gold needed; score later with --rescore
 --model is an HF id (zero-shot) or a run directory with stack.json. Greedy decoding, same prompt for all systems.
 Outputs results/<split>/<name>.predictions.jsonl and <name>.metrics.json; metrics per subset
 (test: all / blind50 / assisted150), each with a bootstrap 95% CI.
@@ -59,8 +61,11 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=300)
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--rescore", action="store_true")
+    ap.add_argument("--predict-only", action="store_true", help="write predictions for every case, no scoring")
     args = ap.parse_args()
-    cases, skipped = load_eval_split(args.split, args.final, args.allow_unreviewed_dev)
+    if args.predict_only and args.rescore:
+        sys.exit("--predict-only and --rescore exclude each other")
+    cases, skipped = load_eval_split(args.split, args.final, args.allow_unreviewed_dev, labels=not args.predict_only)
     out_dir = ROOT / "results" / args.split
     out_dir.mkdir(parents=True, exist_ok=True)
     pred_path = out_dir / f"{args.name}.predictions.jsonl"
@@ -68,6 +73,9 @@ def main():
     info = {}
     if args.rescore:
         raw_by_id = {r["id"]: r["raw"] for r in map(json.loads, open(pred_path))}
+        missing = [c["id"] for c in cases if c["id"] not in raw_by_id]
+        if missing:
+            sys.exit(f"{pred_path} has no prediction for {len(missing)} labelled cases: rerun without --rescore")
         rows = [to_row(c, raw_by_id[c["id"]]) for c in cases]
     else:
         t0 = time.time()
@@ -77,6 +85,11 @@ def main():
         with open(pred_path, "w") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        if args.predict_only:
+            json.dump({"name": args.name, "split": args.split, "prompt_version": PROMPT_VERSION, "generation": info},
+                      open(out_dir / f"{args.name}.generation.json", "w"), indent=1)
+            print(f"{args.name} on {args.split}: {len(rows)} predictions written, not scored (--predict-only)")
+            return
 
     costs = load_costs(args.costs)
     subsets = {"all": rows}
@@ -85,8 +98,11 @@ def main():
             subsets[s] = [r for r in rows if r["subset"] == s]
     metrics = {k: {**score(v, costs), "ci95": bootstrap_ci(v, costs, args.n_boot)} for k, v in subsets.items()}
     meta_path = out_dir / f"{args.name}.metrics.json"
+    gen_path = out_dir / f"{args.name}.generation.json"
     if args.rescore and meta_path.exists():
         info = json.load(open(meta_path)).get("generation", {})
+    elif args.rescore and gen_path.exists():
+        info = json.load(open(gen_path)).get("generation", {})
     json.dump({"name": args.name, "split": args.split, "prompt_version": PROMPT_VERSION, "costs": costs,
                "cost_source": cost_source(args.costs),
                "skipped_gold": skipped, "n_unrecoverable_pred": sum(not r["pred_recovered"] for r in rows),

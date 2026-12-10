@@ -130,10 +130,15 @@ def load_dev(allow_unreviewed=False):
     return out, skipped
 
 
-def load_test():
+def load_test(labels=True):
     """Gold: adjudicated label for the blind-50, clinician-reviewed label for the AI-assisted-150.
-    Cases without a label or with 'Niet betrouwbaar te bepalen' are skipped and counted."""
+    Cases without a label or with 'Niet betrouwbaar te bepalen' are skipped and counted.
+    labels=False: all 200 cases without gold (predictions only; score later with evaluate.py --rescore)."""
     meta = json.load(open(ROOT / "data/test_metadata.json"))["cases"]
+    if not labels:
+        return [{"id": m["test_id"], "leeftijd": m["leeftijd_kind"], "bericht": m["beschrijving_ouder"],
+                 "urgentie": None, "alarm": None, "subset": "blind50" if m["is_blind_shared"] else "assisted150"}
+                for m in meta], {}
     reviewed = json.load(open(ROOT / "data/reviewed/test_reviewed.json"))
     out, skipped = [], {}
     for m in meta:
@@ -149,7 +154,7 @@ def load_test():
     return out, skipped
 
 
-def load_eval_split(name, final=False, allow_unreviewed_dev=False):
+def load_eval_split(name, final=False, allow_unreviewed_dev=False, labels=True):
     if name == "silver_val":
         return load_train_split("silver_val"), {}
     if name == "dev":
@@ -157,5 +162,5 @@ def load_eval_split(name, final=False, allow_unreviewed_dev=False):
     if name == "test":
         if not final:
             sys.exit("The test set is only used in the final run: pass --final.")
-        return load_test()
+        return load_test(labels)
     sys.exit(f"unknown split {name}")
