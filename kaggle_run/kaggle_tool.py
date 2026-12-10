@@ -15,6 +15,11 @@
   python kaggle_run/kaggle_tool.py upload --with-runs runs/sft/seed1
   python kaggle_run/kaggle_tool.py run --preset kaggle --kernel c --job v2-1ep:1 --job v2-1ep:2
   python kaggle_run/kaggle_tool.py run --preset kaggle --kernel d --job v2-1ep:3 --job v2:1
+  # test predictions (no gold needed; score here afterwards with main.py --final, CPU):
+  python kaggle_run/kaggle_tool.py upload --with-runs all   # code + every trained adapter in runs/
+  python kaggle_run/kaggle_tool.py upload-test             # test inputs only -> separate private dataset
+  python kaggle_run/kaggle_tool.py run --kernel test --job test-a --job test-b
+  python kaggle_run/kaggle_tool.py fetch --kernel test && python kaggle_run/kaggle_tool.py collect --kernel test --split test
 
 What is uploaded: exactly the files git would see (tracked + new files that are not git-ignored), so all test
 material stays here (.gitignore excludes it). Upload refuses if any file other than CLAUDE.md / review/README.md
@@ -27,6 +32,9 @@ on GPU 0 running the preset as is. Merge the jobs' results/ and runs/ here and r
 Post-hoc GRPO variant "v2" (V2_GRPO below: KL anchor to the SFT model + batch-level advantage scaling; reward
 unchanged): v2-1ep:N = 1-epoch SFT (sft_1ep) + eval, then GRPO v2 from it (grpo_v2_1ep) + eval; v2:N = GRPO v2 from
 the existing 3-epoch SFT adapter runs/sft/seedN (grpo_v2), which must be in the dataset (upload --with-runs).
+Test predictions: test-a = zero-shot + 8B reference + sft, grpo, grpo_v2; test-b = sft_1ep + grpo_v2_1ep (3 seeds
+each, main.py --final --predict-only). Their notebook also mounts the test-input dataset (upload-test): only age and
+message per case, no AI proposal and no label, so the gold never leaves this machine.
 collect never overwrites files that already exist here (the main run's adapters and scores stay as they are).
 """
 import argparse
@@ -43,6 +51,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET, KERNEL = "pediatrie-triage-code", "pediatrie-triage-run"
+TEST_DATASET = "pediatrie-triage-testinput"  # upload-test; never part of the code dataset
+TEST_FIELDS = ("test_id", "leeftijd_kind", "beschrijving_ouder", "is_blind_shared")  # what load_test(labels=False) reads
+PREDICT = ["main.py", "--stages", "eval", "--final", "--predict-only"]
+TEST_JOBS = {"test-a": [["main.py", "--stages", "zeroshot", "--final", "--predict-only"], PREDICT,
+                        PREDICT + ["--grpo-name", "grpo_v2"]],
+             "test-b": [PREDICT + ["--sft-name", "sft_1ep", "--grpo-name", "grpo_v2_1ep"]]}
 KAGGLE = shutil.which("kaggle") or str(Path(sys.executable).parent / "kaggle")
 ALLOWED_TEST_MENTIONS = {"CLAUDE.md", "review/README.md"}
 RUN_FILES = ("adapter_config.json", "adapter_model.safetensors", "stack.json", "train_info.json")  # upload --with-runs
@@ -72,6 +86,11 @@ def files_to_upload(with_runs=()):
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, text=True, capture_output=True, check=True).stdout  # noqa: E731
     names = sorted(set(git("ls-files").splitlines()) | set(git("ls-files", "--others", "--exclude-standard").splitlines()))
     names = [n for n in names if (ROOT / n).is_file() and not n.startswith("kaggle_runs/")]
+    if "all" in with_runs:
+        with_runs = sorted(str(p.parent.relative_to(ROOT)) for p in ROOT.glob("runs/*/seed*/stack.json"))
+        if not with_runs:
+            sys.exit("--with-runs all: no trained adapters in runs/")
+        print(f"adapters: {', '.join(with_runs)}", flush=True)
     for d in with_runs:  # trained adapters (git-ignored), e.g. runs/sft/seed1 for a GRPO variant that starts from it
         d = d.rstrip("/")
         if not d.startswith("runs/") or not (ROOT / d / "stack.json").is_file():
@@ -109,6 +128,23 @@ def upload(user, with_runs=()):
     print(f"Dataset {user}/{DATASET} uploaded (private). Kaggle needs a minute to process it before `run`.")
 
 
+def upload_test(user):
+    """Test inputs only (age + message per case) as their own private dataset, for --job test-a / test-b."""
+    cases = json.load(open(ROOT / "data/test_metadata.json"))["cases"]
+    with tempfile.TemporaryDirectory() as tmp:
+        json.dump({"cases": [{k: c[k] for k in TEST_FIELDS} for c in cases]},
+                  open(Path(tmp) / "test_metadata.json", "w"), ensure_ascii=False)
+        json.dump({"title": TEST_DATASET, "id": f"{user}/{TEST_DATASET}", "licenses": [{"name": "other"}]},
+                  open(Path(tmp) / "dataset-metadata.json", "w"))
+        exists = subprocess.run([KAGGLE, "datasets", "status", f"{user}/{TEST_DATASET}"], text=True,
+                                capture_output=True).returncode == 0
+        if exists:
+            kaggle("datasets", "version", "-p", tmp, "-m", time.strftime("test inputs %Y-%m-%d %H:%M"))
+        else:
+            kaggle("datasets", "create", "-p", tmp)  # private unless --public
+    print(f"Dataset {user}/{TEST_DATASET} uploaded (private): {len(cases)} cases, fields {', '.join(TEST_FIELDS)}.")
+
+
 def kernel_slug(name):
     return KERNEL if not name else f"{KERNEL}-{name}"
 
@@ -135,6 +171,8 @@ def plan_jobs(preset, jobs, extra):
                  "--set", "sft:--epochs=1", *V2_GRPO]
             out.append((f"v2-1ep-s{n}", gpu, [base + v + ["--set", 'main:--stages=["sft","eval"]'] + extra,
                                               base + v + ["--set", 'main:--stages=["grpo","eval"]'] + extra]))
+        elif j in TEST_JOBS:
+            out.append((j, gpu, TEST_JOBS[j]))
         elif j.startswith("v2:"):
             n = int(j.split(":", 1)[1])
             if not (ROOT / f"runs/sft/seed{n}/stack.json").is_file():
@@ -143,7 +181,7 @@ def plan_jobs(preset, jobs, extra):
             v = ["--set", f"main:--seeds=[{n}]", "--set", "main:--grpo-name=grpo_v2", *V2_GRPO]
             out.append((f"v2-s{n}", gpu, [base + v + ["--set", 'main:--stages=["grpo","eval"]'] + extra]))
         else:
-            sys.exit(f"Unknown job {j!r}: use seed:N, baselines, v2-1ep:N or v2:N.")
+            sys.exit(f"Unknown job {j!r}: use seed:N, baselines, v2-1ep:N, v2:N, test-a or test-b.")
     return out
 
 
@@ -160,7 +198,8 @@ def run(user, preset, no_fla, extra, jobs=(), name=""):
         (Path(tmp) / "kernel.py").write_text(src)
         json.dump({"id": f"{user}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
                    "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-                   "machine_shape": "NvidiaTeslaT4", "dataset_sources": [f"{user}/{DATASET}"],
+                   "machine_shape": "NvidiaTeslaT4", "dataset_sources": [f"{user}/{DATASET}"]
+                   + ([f"{user}/{TEST_DATASET}"] if any(j in TEST_JOBS for j in jobs) else []),
                    "competition_sources": [], "kernel_sources": [], "model_sources": []},
                   open(Path(tmp) / "kernel-metadata.json", "w"), indent=1)
         out = kaggle("kernels", "push", "-p", tmp, capture=True)
@@ -208,29 +247,36 @@ def collect(names, split="silver_val"):
                 if (job / sub).is_dir():
                     n = merge_new(job / sub, ROOT / sub)
                     print(f"{job.relative_to(ROOT)}/{sub} -> {sub}: {n} new files", flush=True)
+    if split == "test":  # predictions only: score and aggregate here against the current gold
+        print("Next: python main.py --stages eval aggregate --final (rescores, CPU) for each run name", flush=True)
+        return
     subprocess.run([sys.executable, str(ROOT / "src/aggregate.py"), "--split", split], cwd=ROOT, check=True)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["upload", "run", "status", "fetch", "collect", "quota"])
+    ap.add_argument("action", choices=["upload", "upload-test", "run", "status", "fetch", "collect", "quota"])
     ap.add_argument("--user", help="Kaggle username (default: from `kaggle config view`)")
     ap.add_argument("--preset", default="kaggle-smoke", help="cli.py preset: kaggle-smoke (first) or kaggle")
     ap.add_argument("--no-fla", action="store_true", help="don't install flash-linear-attention (if it fails on the GPU)")
     ap.add_argument("--cli-args", default="", help='extra cli.py arguments, e.g. "--set main:--seeds=[2]"')
     ap.add_argument("--kernel", default="", help="notebook name suffix, so several notebooks can run at once "
                     "(status / fetch: comma-separated list)")
-    ap.add_argument("--job", action="append", default=[], help="seed:N, baselines, v2-1ep:N or v2:N; one per GPU, at most 2")
+    ap.add_argument("--job", action="append", default=[],
+                    help="seed:N, baselines, v2-1ep:N, v2:N, test-a or test-b; one per GPU, at most 2")
     ap.add_argument("--with-runs", action="append", default=[], help="upload: also these run directories' adapters "
-                    "(e.g. runs/sft/seed1, for --job v2:1)")
+                    "(e.g. runs/sft/seed1, for --job v2:1; all = every runs/*/seed*)")
+    ap.add_argument("--split", default="silver_val", help="collect: which results/<split>/ to bring in (test after test-a/b)")
     a = ap.parse_args()
     if a.action == "quota":
         return kaggle("quota")
     if a.action == "collect":
-        return collect([n.strip() for n in a.kernel.split(",")])
+        return collect([n.strip() for n in a.kernel.split(",")], a.split)
     user = username(a.user)
     if a.action == "upload":
         upload(user, a.with_runs)
+    elif a.action == "upload-test":
+        upload_test(user)
     elif a.action == "run":
         run(user, a.preset, a.no_fla, shlex.split(a.cli_args), a.job, a.kernel)
     elif a.action == "status":

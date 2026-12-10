@@ -32,7 +32,8 @@ def load_runs(pred_files, subset):
     """One dict per seed: case id -> (gold index, pred index), restricted to the subset."""
     runs = []
     for f in pred_files:
-        rows = [r for r in map(json.loads, open(f)) if subset == "all" or r["subset"] == subset]
+        rows = [r for r in map(json.loads, open(f)) if (subset == "all" or r["subset"] == subset)
+                and r["gold"] is not None]  # test: no gold yet (blind-50 before adjudication)
         runs.append({r["id"]: (LEVELS.index(r["gold"]), LEVELS.index(r["pred"])) for r in rows})
     return runs
 

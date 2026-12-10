@@ -72,11 +72,18 @@ def main():
 
     info = {}
     if args.rescore:
-        raw_by_id = {r["id"]: r["raw"] for r in map(json.loads, open(pred_path))}
+        old = [json.loads(line) for line in open(pred_path)]
+        raw_by_id = {r["id"]: r["raw"] for r in old}
         missing = [c["id"] for c in cases if c["id"] not in raw_by_id]
         if missing:
             sys.exit(f"{pred_path} has no prediction for {len(missing)} labelled cases: rerun without --rescore")
         rows = [to_row(c, raw_by_id[c["id"]]) for c in cases]
+        # keep every prediction, with the current gold (None = no label yet), so a later rescore still finds them all
+        by_id = {r["id"]: r for r in rows}
+        with open(pred_path, "w") as f:
+            for r in old:
+                out = by_id.get(r["id"]) or {**r, "gold": None, "gold_alarm": None}
+                f.write(json.dumps(out, ensure_ascii=False) + "\n")
     else:
         t0 = time.time()
         raws, base = generate(args.model, cases, args.load_4bit, args.batch_size, args.max_new_tokens)

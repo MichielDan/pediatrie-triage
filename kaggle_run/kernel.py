@@ -5,7 +5,10 @@ one job per GPU, all at the same time (Kaggle's T4 machine has 2 GPUs). A job is
 after the other, each with its own preset and settings, e.g. seed 1: SFT + eval, then GRPO + eval. Every job works
 in its own copy of the code (/kaggle/working/job-<name>), so runs/ adapters, results/, logs/ never collide; Kaggle
 keeps /kaggle/working as the notebook's output and `kaggle_tool.py fetch` downloads it. The test set is never part
-of the dataset. KERNEL_TEST_ROOT (local test only) replaces /kaggle and skips the GPU checks and installs.
+of the code dataset: test-prediction jobs (kaggle_tool.py --job test-a/test-b) get the separate test-input dataset,
+whose test_metadata.json is copied into each job's data/ and removed again afterwards. A run whose first argument
+is main.py runs main.py directly (cli.py asks for confirmation before any --final run).
+KERNEL_TEST_ROOT (local test only) replaces /kaggle and skips the GPU checks and installs.
 """
 import os
 import shutil
@@ -33,6 +36,7 @@ if not found:
     subprocess.run(["find", str(KROOT / "input"), "-maxdepth", "4"])
     sys.exit("cli.py not found under /kaggle/input: is the pediatrie-triage-code dataset attached?")
 src = found[0].parent
+test_input = [p for p in (KROOT / "input").rglob("test_metadata.json") if src not in p.parents]
 print(f"code from {src}; jobs: " + "; ".join(f"{n} on GPU {g} ({len(r)} run(s))" for n, g, r in JOBS), flush=True)
 
 if not TEST:
@@ -68,12 +72,14 @@ def run_job(name, gpu, runs):
     dst = KROOT / "working" / f"job-{name}"
     shutil.copytree(src, dst, dirs_exist_ok=True)
     (dst / "logs").mkdir(exist_ok=True)
+    if test_input:
+        shutil.copy2(test_input[0], dst / "data" / "test_metadata.json")
     env = {**os.environ, "HF_HOME": f"/tmp/hf-{name}", "COLUMNS": "120", "CUDA_VISIBLE_DEVICES": str(gpu),
            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONUNBUFFERED": "1"}
     codes = []
     with open(dst / "logs" / "kernel.log", "a") as log:
         for i, args in enumerate(runs, 1):
-            cmd = [sys.executable, "cli.py", "--yes", "--headless", *args]
+            cmd = [sys.executable, *args] if args[0] == "main.py" else [sys.executable, "cli.py", "--yes", "--headless", *args]
             t = time.time()
             head = f"[{name} gpu{gpu}] run {i}/{len(runs)}: {' '.join(cmd[1:])}"
             print(head, flush=True)
@@ -93,6 +99,7 @@ def run_job(name, gpu, runs):
             print(msg, flush=True)
             log.write(msg + "\n")
     shutil.rmtree(env["HF_HOME"], ignore_errors=True)  # model downloads stay out of the saved output
+    (dst / "data" / "test_metadata.json").unlink(missing_ok=True)  # the test inputs stay out of the saved output
     results[name] = codes
 
 
