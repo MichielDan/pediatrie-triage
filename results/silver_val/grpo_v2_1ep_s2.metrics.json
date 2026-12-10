@@ -1,0 +1,153 @@
+{
+ "name": "grpo_v2_1ep_s2",
+ "split": "silver_val",
+ "prompt_version": "triage-model-v1",
+ "costs": [
+  [
+   0,
+   40,
+   70,
+   90,
+   100
+  ],
+  [
+   5,
+   0,
+   30,
+   60,
+   90
+  ],
+  [
+   10,
+   5,
+   0,
+   20,
+   70
+  ],
+  [
+   15,
+   10,
+   5,
+   0,
+   15
+  ],
+  [
+   15,
+   15,
+   10,
+   5,
+   0
+  ]
+ ],
+ "cost_source": "data/reviewed/cost_matrix.json",
+ "skipped_gold": {},
+ "n_unrecoverable_pred": 0,
+ "unrecoverable_policy": "scored as U5",
+ "generation": {
+  "model": "/kaggle/working/job-v2-1ep-s2/runs/grpo_v2_1ep/seed2",
+  "base": "Qwen/Qwen3.5-0.8B",
+  "load_4bit": false,
+  "seconds": 87.7
+ },
+ "metrics": {
+  "all": {
+   "n": 103,
+   "accuracy": 0.6213592233009708,
+   "linear_weighted_kappa": 0.7594990447887922,
+   "macro_f1": 0.5498076923076922,
+   "mean_cost": 4.368932038834951,
+   "undertriage_u1u2": 0.09302325581395349,
+   "n_gold_u1u2": 43,
+   "undertriage_rate": 0.13592233009708737,
+   "overtriage_rate": 0.24271844660194175,
+   "alarm_precision": 0.6644736842105263,
+   "alarm_recall": 0.6778523489932886,
+   "alarm_f1": 0.6710963455149501,
+   "n_alarm_cases": 103,
+   "json_validity": 1.0,
+   "confusion": [
+    [
+     22,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     17,
+     0,
+     3,
+     1,
+     0
+    ],
+    [
+     4,
+     1,
+     14,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     2,
+     9,
+     9
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     19
+    ]
+   ],
+   "ci95": {
+    "accuracy": [
+     0.5339805825242718,
+     0.7087378640776699
+    ],
+    "linear_weighted_kappa": [
+     0.6933694181326115,
+     0.8225667527993109
+    ],
+    "macro_f1": [
+     0.47311546840958607,
+     0.623824438215683
+    ],
+    "mean_cost": [
+     2.8155339805825244,
+     5.970873786407767
+    ],
+    "undertriage_u1u2": [
+     0.02040816326530612,
+     0.18604651162790697
+    ],
+    "undertriage_rate": [
+     0.06796116504854369,
+     0.20388349514563106
+    ],
+    "overtriage_rate": [
+     0.1650485436893204,
+     0.3300970873786408
+    ],
+    "alarm_precision": [
+     0.5923566878980892,
+     0.7411764705882353
+    ],
+    "alarm_recall": [
+     0.6086956521739131,
+     0.7467532467532467
+    ],
+    "alarm_f1": [
+     0.6089743589743589,
+     0.7335423197492164
+    ],
+    "json_validity": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ }
+}
