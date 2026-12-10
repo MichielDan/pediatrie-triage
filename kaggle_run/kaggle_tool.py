@@ -19,7 +19,7 @@
   python kaggle_run/kaggle_tool.py upload --with-runs all   # code + every trained adapter in runs/
   python kaggle_run/kaggle_tool.py upload-test             # test inputs only -> separate private dataset
   python kaggle_run/kaggle_tool.py run --kernel test --job test-a --job test-b
-  python kaggle_run/kaggle_tool.py fetch --kernel test && python kaggle_run/kaggle_tool.py collect --kernel test --split test
+  python kaggle_run/kaggle_tool.py fetch --kernel test && python kaggle_run/kaggle_tool.py collect --kernel test --split test && python kaggle_run/kaggle_tool.py collect --kernel test --split dev
 
 What is uploaded: exactly the files git would see (tracked + new files that are not git-ignored), so all test
 material stays here (.gitignore excludes it). Upload refuses if any file other than CLAUDE.md / review/README.md
@@ -53,8 +53,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET, KERNEL = "pediatrie-triage-code", "pediatrie-triage-run"
 TEST_DATASET = "pediatrie-triage-testinput"  # upload-test; never part of the code dataset
 TEST_FIELDS = ("test_id", "leeftijd_kind", "beschrijving_ouder", "is_blind_shared")  # what load_test(labels=False) reads
-PREDICT = ["main.py", "--stages", "eval", "--final", "--predict-only"]
-TEST_JOBS = {"test-a": [["main.py", "--stages", "zeroshot", "--final", "--predict-only"], PREDICT,
+PREDICT = ["main.py", "--stages", "eval", "--final", "--predict-only", "--dev"]  # dev (48 pediatrician-reviewed) is scored directly
+TEST_JOBS = {"test-a": [["main.py", "--stages", "zeroshot", "--final", "--predict-only", "--dev"], PREDICT,
                         PREDICT + ["--grpo-name", "grpo_v2"]],
              "test-b": [PREDICT + ["--sft-name", "sft_1ep", "--grpo-name", "grpo_v2_1ep"]]}
 KAGGLE = shutil.which("kaggle") or str(Path(sys.executable).parent / "kaggle")

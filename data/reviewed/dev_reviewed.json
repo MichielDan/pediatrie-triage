@@ -1,0 +1,1297 @@
+{
+ "DEV-001": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A05",
+     "label": "Niet-wegdrukbare vlekjes"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Komen er puntjes bij op zijn romp, armen of benen?",
+   "redenering": "Niet-wegdrukbare puntjes bij koorts vragen snelle beoordeling, ook al is de verdeling rond de ogen na hoesten mogelijk onschuldig."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A05"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-002": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft hij koorts of ademt hij sneller dan normaal?",
+   "redenering": "Hoest en verkoudheid bij een zuigeling die eet, drinkt en speelt, is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-003": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft ze koorts of wordt het manken erger?",
+   "redenering": "Licht manken na een kleine val bij een kind dat stapt en loopt, is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-004": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Voelt u een bolletje in haar halsspier?",
+   "redenering": "Een voorkeurshouding van het hoofd bij een goed drinkende, alerte zuigeling is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {
+   "voldoende_informatie": "Nee"
+  },
+  "reviewed_label": null,
+  "opmerking": "na te vragen: is het hoofdje ook mobiliseerbaar naar de andere kant?"
+ },
+ "DEV-005": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Zijn zijn oogleden gezwollen of heeft hij koorts?",
+   "redenering": "Een etterige conjunctivitis bij een kind dat speelt en eet, is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-006": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Zijn er bultjes die rood of ontstoken worden?",
+   "redenering": "Waarschijnlijk molluscum contagiosum bij een kind zonder klachten is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-007": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft hij nog andere blauwe plekken zonder duidelijke oorzaak?",
+   "redenering": "Een kneuzing van het scheenbeen bij een kind dat normaal stapt, vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-008": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A01",
+     "label": "Verminderd bewustzijn / moeilijk wekbaar"
+    },
+    {
+     "code": "A21",
+     "label": "Inname van mogelijk schadelijke stof"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Kunnen jullie allemaal naar buiten, en ademt hij regelmatig?",
+   "redenering": "Een niet-wekbare adolescent met hoofdpijn en misselijkheid bij huisgenoten wijst op koolmonoxidevergiftiging."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A01",
+    "A21"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-009": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Kan hij zijn vingers volledig strekken en buigen?",
+   "redenering": "Een diepe polswonde met gevoelsstoornis in de vingers wijst op mogelijk zenuw- of peesletsel dat snel beoordeeld moet worden."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-010": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A18",
+     "label": "Hevige pijn"
+    },
+    {
+     "code": "A04",
+     "label": "Bleek, grauw, gemarmerd of blauw"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A19",
+     "label": "Hoofdletsel met alarmkenmerken"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Wordt hij duizelig of slaperig?",
+   "redenering": "Toenemende buikpijn met bleekheid na een stuurtrauma kan op inwendig letsel wijzen en vraagt snelle beoordeling."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A18",
+    "A04"
+   ],
+   "alarmsymptomen_afwezig": [
+    "A19"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-011": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A09",
+     "label": "Koorts bij jonge zuigeling"
+    },
+    {
+     "code": "A11",
+     "label": "Slecht drinken bij zuigeling"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Zijn er blaasjes, pusjes of open plekken?",
+   "redenering": "Vermoedelijke candida-luierdermatitis met spruw bij een goed drinkende neonaat zonder koorts is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A09",
+    "A11"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-012": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is er iemand zwanger in de directe omgeving?",
+   "redenering": "Vermoedelijke vijfde ziekte bij een peuter die speelt en geen koorts heeft, is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-013": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A04",
+     "label": "Bleek, grauw, gemarmerd of blauw"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A09",
+     "label": "Koorts bij jonge zuigeling"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is dit eerder gebeurd en ademt ze nu regelmatig?",
+   "redenering": "Een korte ademstop met verkleuring en slapte bij een jonge zuigeling vraagt snelle beoordeling, ook al is ze nu hersteld."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A04"
+   ],
+   "alarmsymptomen_afwezig": [
+    "A09"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": "ademstop met grauw verkleuren is alarmsymptoom"
+ },
+ "DEV-014": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is de huid ergens wit of gevoelloos?",
+   "redenering": "Een tweedegraadsbrandwonde bij een zuigeling moet binnen enkele uren verzorgd worden."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-015": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A05",
+     "label": "Niet-wegdrukbare vlekjes"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is hij even alert als anders?",
+   "redenering": "Wegdrukbare uitslag na het zakken van de koorts bij een vrolijke peuter past bij een onschuldige virale aandoening."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A05"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-016": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Jeuken de bultjes erg of verdwijnen ze in de koelte?",
+   "redenering": "Vermoedelijke hitte-uitslag bij een kind zonder koorts vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-017": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A04",
+     "label": "Bleek, grauw, gemarmerd of blauw"
+    },
+    {
+     "code": "A13",
+     "label": "Verminderde reactie op omgeving"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Ademt hij nu?",
+   "redenering": "Ademstilstand met cyanose en slapte bij een zuigeling is levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A04",
+    "A13"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-018": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Ziet ze nog goed met dat oog?",
+   "redenering": "Een gezwollen, dichtgegroeid ooglid met koorts en pijn bij oogbewegingen wijst op orbitale cellulitis."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-019": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Hoe groot is het verbrande deel en voelt hij alles in zijn vingers?",
+   "redenering": "Een brandwonde van de hand met blaren moet binnen enkele uren verzorgd worden."
+  },
+  "review_status": "Aangepast",
+  "corrections": {
+   "urgentie": "U2"
+  },
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": "Te groot risico op geassocieerde schade om te wachten"
+ },
+ "DEV-020": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Ziet hij wazig met dat oog?",
+   "redenering": "Een vermoedelijk metaaldeeltje in het oog moet binnen enkele uren verwijderd worden."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-021": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A02",
+     "label": "Ernstige ademnood"
+    },
+    {
+     "code": "A11",
+     "label": "Slecht drinken bij zuigeling"
+    },
+    {
+     "code": "A12",
+     "label": "Zwak, hoog of aanhoudend huilen"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is ze nog wekbaar en ademt ze regelmatig?",
+   "redenering": "Een neonaat met lage temperatuur, kreunen en niet drinken wijst op mogelijke sepsis."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A02",
+    "A11",
+    "A12"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-022": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A09",
+     "label": "Koorts bij jonge zuigeling"
+    },
+    {
+     "code": "A04",
+     "label": "Bleek, grauw, gemarmerd of blauw"
+    },
+    {
+     "code": "A13",
+     "label": "Verminderde reactie op omgeving"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Reageert ze nog op aanraking?",
+   "redenering": "Koorts met grauwe kleur, slapte en niet drinken bij een zuigeling van 6 weken wijst op sepsis."
+  },
+  "review_status": "Aangepast",
+  "corrections": {
+   "alarmsymptomen_aanwezig": [
+    "A11"
+   ]
+  },
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A11"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-023": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A21",
+     "label": "Inname van mogelijk schadelijke stof"
+    },
+    {
+     "code": "A23",
+     "label": "Stridor, kwijlen of niet kunnen slikken"
+    },
+    {
+     "code": "A02",
+     "label": "Ernstige ademnood"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Wordt hij blauw of suf?",
+   "redenering": "Bijtende inname met kwijlen, stridor en ernstige ademnood is levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A21",
+    "A23",
+    "A02"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-024": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft hij pijn bij het kakken of bloed op het wc-papier?",
+   "redenering": "Lichte obstipatie bij een vrolijke peuter vraagt voedingsadvies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-025": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A19",
+     "label": "Hoofdletsel met alarmkenmerken"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is de tand nog heel en bewaart u hem zonder de wortel aan te raken?",
+   "redenering": "Een uitgeslagen blijvende tand moet zo snel mogelijk teruggeplaatst worden voor de beste kans op behoud."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A19"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-026": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is ze minder alert of drinkt ze minder dan gisteren?",
+   "redenering": "Een rode, warme zwelling van de borstklier bij een neonaat wijst op een infectie die dezelfde dag beoordeeld moet worden."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-027": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Hoort u soms dat hij even stopt met ademen of naar lucht hapt?",
+   "redenering": "Snurken zonder ademstops of overdagklachten vraagt advies."
+  },
+  "review_status": "Aangepast",
+  "corrections": {
+   "urgentie": "U4"
+  },
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": "nazicht van tonsillen nodig"
+ },
+ "DEV-028": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft ze moeite met slikken of ademen?",
+   "redenering": "Een groeiende, rode, pijnlijke halsklier met koorts vraagt beoordeling binnen enkele uren."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-029": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U4",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A20",
+     "label": "Tekenen van anafylaxie"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Verdwijnen de plekjes na stoppen met de zeep?",
+   "redenering": "Een jeukende huidreactie zonder algemene of ademhalingsklachten is niet dringend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U4",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A20"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-030": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft ze vandaag nog natte luiers gehad?",
+   "redenering": "Koorts met oorpijn en minder drinken bij een peuter vraagt beoordeling binnen enkele uren."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-031": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A07",
+     "label": "Bolle fontanel"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A05",
+     "label": "Niet-wegdrukbare vlekjes"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is ze makkelijk te troosten en reageert ze normaal op u?",
+   "redenering": "Koorts met een bolle fontanel is een NICE-rood kenmerk, ook bij een zuigeling die wakker is."
+  },
+  "review_status": "Aangepast",
+  "corrections": {
+   "alarmsymptomen_aanwezig": [
+    "A11"
+   ]
+  },
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A11"
+   ],
+   "alarmsymptomen_afwezig": [
+    "A05"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-032": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Weet u wanneer hij zijn laatste tetanusvaccinatie kreeg?",
+   "redenering": "Een vishaak met weerhaak in de vinger moet binnen enkele uren verwijderd worden."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-033": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Loopt er een rode streep vanaf de bult naar boven?",
+   "redenering": "Een groeiend abces met koorts bij een adolescent die nog stapt, vraagt beoordeling binnen enkele uren."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-034": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A10",
+     "label": "Tekenen van uitdroging"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Hoeveel weegt ze ongeveer?",
+   "redenering": "Lichte temperatuursverhoging bij doorkomende tanden met goed drinken vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A10"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-035": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Zwelt het hele ooglid op?",
+   "redenering": "Een strontje zonder uitbreiding of koorts vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-036": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "Niet betrouwbaar te bepalen",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Nee",
+   "voorstel_vervolgvraag": "Waar heeft hij pijn, sinds wanneer, en hoe erg is het?",
+   "redenering": "Plaats, duur en ernst van de pijn zijn onbekend, waardoor geen verdedigbare urgentie te kiezen is."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "Niet betrouwbaar te bepalen",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Nee"
+  },
+  "opmerking": null
+ },
+ "DEV-037": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Wordt de huid rond de blaar rood of warm?",
+   "redenering": "Een gesloten wrijvingsblaar zonder infectietekens vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-038": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A21",
+     "label": "Inname van mogelijk schadelijke stof"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Hoeveel ontbreekt er ongeveer en welke nicotinesterkte staat op het flesje?",
+   "redenering": "Inname van nicotinevloeistof door een zuigeling kan snel ernstige vergiftiging geven en vraagt snelle beoordeling."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A21"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-039": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Staat de wonde open of zit er nog vuil in?",
+   "redenering": "Een gereinigde schaafwonde bij een peuter die speelt, vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-040": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A19",
+     "label": "Hoofdletsel met alarmkenmerken"
+    },
+    {
+     "code": "A01",
+     "label": "Verminderd bewustzijn / moeilijk wekbaar"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Ademt ze regelmatig?",
+   "redenering": "Een val van de eerste verdieping met sufheid, braken en bloed uit het oor is direct levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A19",
+    "A01"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-041": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A11",
+     "label": "Slecht drinken bij zuigeling"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Hoeveel weegt hij?",
+   "redenering": "Lichte onrust na vaccinatie zonder koorts bij een goed drinkende zuigeling vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A11"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-042": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A21",
+     "label": "Inname van mogelijk schadelijke stof"
+    },
+    {
+     "code": "A17",
+     "label": "Bloed in braaksel of ontlasting"
+    },
+    {
+     "code": "A01",
+     "label": "Verminderd bewustzijn / moeilijk wekbaar"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is ze nog wekbaar?",
+   "redenering": "IJzerinname met bloederig braken en sufheid bij een peuter is levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A21",
+    "A17",
+    "A01"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-043": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A04",
+     "label": "Bleek, grauw, gemarmerd of blauw"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Is ze duizelig of moet ze bloed braken?",
+   "redenering": "Een neusbloeding die na een halfuur afdrukken niet stopt, met bleekheid, vraagt snelle beoordeling."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A04"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-044": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A09",
+     "label": "Koorts bij jonge zuigeling"
+    },
+    {
+     "code": "A01",
+     "label": "Verminderd bewustzijn / moeilijk wekbaar"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Breidt de roodheid snel uit of komen er blaren?",
+   "redenering": "Uitbreidende pustels bij een neonaat wijzen op een bacteriële huidinfectie die dezelfde dag beoordeeld moet worden."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A09",
+    "A01"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-045": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U3",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A19",
+     "label": "Hoofdletsel met alarmkenmerken"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Doet hij de komende uren nog normaal en drinkt hij goed?",
+   "redenering": "Een val bij een zuigeling jonger dan 3 maanden vraagt beoordeling binnen enkele uren, ook zonder alarmkenmerken."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U3",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A19"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-046": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A23",
+     "label": "Stridor, kwijlen of niet kunnen slikken"
+    },
+    {
+     "code": "A02",
+     "label": "Ernstige ademnood"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Kan hij nog geluid maken of hoesten?",
+   "redenering": "Een volledige luchtwegobstructie door een vreemd voorwerp is direct levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A23",
+    "A02"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-047": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U5",
+   "voorstel_alarmsymptomen_aanwezig": [],
+   "voorstel_alarmsymptomen_afwezig": [
+    {
+     "code": "A11",
+     "label": "Slecht drinken bij zuigeling"
+    }
+   ],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Heeft ze een loopneus of hoest ze?",
+   "redenering": "Niezen en hikken bij een goed drinkende zuigeling zonder koorts vraagt advies."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U5",
+   "alarmsymptomen_aanwezig": [],
+   "alarmsymptomen_afwezig": [
+    "A11"
+   ],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-048": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U2",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A21",
+     "label": "Inname van mogelijk schadelijke stof"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Welke medicatie zat er precies in de doos?",
+   "redenering": "Mogelijke inname van hart- of diabetesmedicatie door een peuter kan uitgesteld ernstige effecten geven en vraagt snelle beoordeling."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U2",
+   "alarmsymptomen_aanwezig": [
+    "A21"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-049": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A04",
+     "label": "Bleek, grauw, gemarmerd of blauw"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Kan ze nog goed ademen en blijft ze bij bewustzijn?",
+   "redenering": "Een aanhoudende nabloeding na een amandeloperatie met bleekheid en duizeligheid is levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A04"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ },
+ "DEV-050": {
+  "beoordelingswijze": "AI-ondersteund",
+  "ai_proposal_original": {
+   "voorstel_urgentie": "U1",
+   "voorstel_alarmsymptomen_aanwezig": [
+    {
+     "code": "A21",
+     "label": "Inname van mogelijk schadelijke stof"
+    },
+    {
+     "code": "A08",
+     "label": "Stuip / convulsie"
+    },
+    {
+     "code": "A01",
+     "label": "Verminderd bewustzijn / moeilijk wekbaar"
+    }
+   ],
+   "voorstel_alarmsymptomen_afwezig": [],
+   "voorstel_voldoende_informatie": "Ja",
+   "voorstel_vervolgvraag": "Schokt hij nog en ademt hij?",
+   "redenering": "Een insult zonder reactie na inname van een onbekende drug is levensbedreigend."
+  },
+  "review_status": "Akkoord",
+  "corrections": {},
+  "reviewed_label": {
+   "urgentie": "U1",
+   "alarmsymptomen_aanwezig": [
+    "A21",
+    "A08",
+    "A01"
+   ],
+   "alarmsymptomen_afwezig": [],
+   "voldoende_informatie": "Ja"
+  },
+  "opmerking": null
+ }
+}

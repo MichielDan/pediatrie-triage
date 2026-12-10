@@ -6,7 +6,7 @@ lowest mean cost in results/<split>/summary.json. Only cases with gold are used 
 until the blind-50 are adjudicated). A case counts as an error when the urgency or the alarm codes are wrong in at
 least one seed; "consistent" = wrong in every seed (stable model behaviour rather than seed noise).
 Types (a case can have several): severe under-triage (gold U1-U2 predicted less urgent), other under-triage,
-over-triage, invalid JSON, missed / spurious alarm codes, and context tags: too little information (test gold
+over-triage, invalid JSON, missed / spurious alarm codes, and context tags: too little information (test/dev gold
 voldoende_informatie = Nee), candidate topic outside A01-A23 (keywords from pediatrician 1's feedback, to check
 by hand), explicit 'geen' and '?' in the message (known generation cues).
 Outputs results/<split>/error_analysis_<system>.md (counts + examples) and .csv (one row per error case, with
@@ -57,8 +57,8 @@ def pick_system(d):
     return min(systems, key=lambda s: systems[s]["subsets"]["all"]["mean_cost"]["mean"])
 
 
-def test_extras():
-    reviewed = json.load(open(ROOT / "data/reviewed/test_reviewed.json"))
+def reviewed_extras(split):
+    reviewed = json.load(open(ROOT / f"data/reviewed/{split}_reviewed.json"))
     out = {}
     for tid, rec in reviewed.items():
         label = rec.get("adjudicated_label") or rec.get("reviewed_label") or {}
@@ -82,7 +82,7 @@ def main():
         sys.exit(f"no predictions for {system} in {d}")
     costs = load_costs(args.costs)
     cases = {c["id"]: c for c in load_eval_split(args.split, final=args.final, labels=False)[0]}
-    extras = test_extras() if args.split == "test" else {}
+    extras = reviewed_extras(args.split) if args.split in ("test", "dev") else {}
 
     runs = [{r["id"]: r for r in map(json.loads, open(f)) if r["gold"] is not None} for f in files]
     ids = sorted(set.intersection(*(set(r) for r in runs)))
