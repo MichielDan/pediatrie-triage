@@ -9,8 +9,9 @@ Base model: Qwen3.5-0.8B (the plan said Qwen3-1.7B). GRPO uses an asymmetric rew
 ## Release (v1.0)
 - Model: [Michiel1/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO](https://huggingface.co/Michiel1/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO) (grpo_v2 seed 2, chosen on dev cost; SFT seed 2 adapter for comparison). The name starts with "Llama" because the Llama 3.3 license requires it for models trained on Llama outputs (our silver labels).
 - Dataset: [Michiel1/pediatrie-triage-nl](https://huggingface.co/datasets/Michiel1/pediatrie-triage-nl) (gated; configs `train` and `eval`)
-- Demo: [Michiel1/pediatrie-triage-demo](https://huggingface.co/spaces/Michiel1/pediatrie-triage-demo)
-- Built with `python src/build_release.py {dataset,model,space}`; cards and the demo app are in `release/`.
+- Demo: [larslagauw110100/pediatrie-triage-demo](https://huggingface.co/spaces/larslagauw110100/pediatrie-triage-demo), a free static Space: the model runs in the visitor's browser with Transformers.js (WebGPU, or CPU as fallback). It loads [larslagauw110100/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO-ONNX](https://huggingface.co/larslagauw110100/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO-ONNX), a 4-bit ONNX version of the model (on 5 dev cases, 4 of 5 urgencies equal to the evaluation run). Why static: Gradio Spaces on the free CPU need a paid PRO subscription. The Gradio app in `release/space_app.py` works on a PRO account.
+- Benchmark issue: [EuroEval/EuroEval#2414](https://github.com/EuroEval/EuroEval/issues/2414), a proposal to add the dataset to EuroEval, with a link to this release.
+- Built with `python src/build_release.py {dataset,model,space}`; cards and the Gradio app are in `release/`. The ONNX conversion and the static demo are in `release/onnx/` (see its README).
 
 ## Setup
 ```bash
@@ -30,13 +31,16 @@ GRPO waits for the cost matrix approved by the pediatrician (`python src/process
 Stages that already have output are skipped unless you pass `--force`. Each stage is a script in `src/`, and its docstring gives usage and options.
 Outputs: `runs/{sft,grpo}/seed<n>/` (LoRA adapter + `stack.json` + `train_info.json`) and `results/<split>/` (predictions, metrics with bootstrap 95% CI, `summary.{json,csv}`, `comparisons.csv` with paired bootstrap differences between systems).
 
-| Slow step | Estimate (one 24 GB GPU) |
+| Slow step | Measured on a Kaggle T4 (16 GB), Qwen3.5-0.8B |
 |---|---|
-| SFT, per seed | ~15 min (estimate) |
-| GRPO, per seed | ~1.5–3 h (estimate) |
-| Evaluation, per system per split | ~2–5 min |
+| SFT, per seed (3 epochs, incl. eval) | ~1 h |
+| GRPO, per seed (1 epoch, incl. eval) | ~3.8 h |
+| Evaluation, per system | ~2 min on silver_val (103), ~4–5 min on test (200) |
+| Zero-shot + Qwen3-8B 4-bit reference | ~12 min |
+| Full run, 3 seeds (SFT + GRPO + baselines) | ~15 h GPU, so one seed per Kaggle session (12 h limit) |
+| ONNX conversion for the demo (`release/onnx/`) | ~10 s on a laptop CPU |
 
-Estimates are updated after the first GPU run (`TIMES` in `main.py`).
+The same numbers are in `TIMES` in `main.py`. On a Mac (M3 Pro, MPS) one SFT step took ~70 s, so training there is not practical.
 
 ## Layout
 - `src/triage_task.py`: prompt, target format, output parser and data loading, shared by all systems
