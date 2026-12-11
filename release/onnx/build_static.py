@@ -82,7 +82,7 @@ HTML = r"""<!DOCTYPE html>
   <footer class="muted">
     <p>Model: <a href="https://huggingface.co/__ORIG__">__ORIG__</a> (grpo_v2 seed 2), hier als 4-bit ONNX:
        <a href="https://huggingface.co/__ONNX__">__ONNX__</a> · Data: <a href="https://huggingface.co/datasets/__DATA__">__DATA__</a></p>
-    <p>Draait met <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> op WebGPU als je browser dat heeft (Chrome, Edge), anders op de CPU (trager).
+    <p>Draait met <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> op WebGPU: gebruik een recente Chrome of Edge op een computer.
        De 4-bit-versie kan af en toe anders antwoorden dan het originele model. Cursusproject Advanced NLP, KU Leuven (Michiel Daneels, Lars Lagauw). Built with Llama.</p>
   </footer>
 </main>
@@ -118,7 +118,13 @@ function parse(text) {
 let tokenizer, model, device;
 const files = {};
 async function load() {
-  device = ("gpu" in navigator && await navigator.gpu.requestAdapter().catch(() => null)) ? "webgpu" : "wasm";
+  const adapter = "gpu" in navigator ? await navigator.gpu.requestAdapter().catch(() => null) : null;
+  if (!adapter) {
+    $("out").innerHTML = "<p><strong>Deze demo heeft WebGPU nodig.</strong> Open de pagina in een recente Chrome of Edge op een computer. " +
+      "Je browser ondersteunt WebGPU niet (of het staat uit), en het model draait niet op de CPU-versie van de browser.</p>";
+    $("go").textContent = "WebGPU nodig"; return;
+  }
+  device = "webgpu";
   const progress_callback = (p) => {
     if (p.status === "progress" && p.total) {
       files[p.file] = [p.loaded, p.total];
@@ -127,8 +133,8 @@ async function load() {
     }
   };
   tokenizer = await AutoTokenizer.from_pretrained(MODEL);
-  model = await AutoModelForCausalLM.from_pretrained(MODEL, { dtype: device === "webgpu" ? "q4f16" : "q4", device, progress_callback });
-  $("out").innerHTML = `<p>Klaar (${device === "webgpu" ? "WebGPU" : "CPU, trager"}). Typ een bericht of kies een voorbeeld.</p>`;
+  model = await AutoModelForCausalLM.from_pretrained(MODEL, { dtype: "q4f16", device, progress_callback });
+  $("out").innerHTML = "<p>Klaar (WebGPU). Typ een bericht of kies een voorbeeld.</p>";
   $("go").disabled = false; $("go").textContent = "Triage";
 }
 
@@ -136,7 +142,7 @@ async function triage() {
   const age = $("age").value.trim() || "onbekend", msg = $("msg").value.trim();
   if (!msg) { $("out").innerHTML = "<p>Typ eerst een bericht.</p>"; return; }
   $("go").disabled = true; $("go").textContent = "Bezig…";
-  $("out").innerHTML = "<p>Het model denkt na… (enkele seconden op WebGPU, tot een minuut op de CPU)</p>";
+  $("out").innerHTML = "<p>Het model denkt na… (meestal een paar seconden)</p>";
   try {
     const user = TEMPLATE.replace("<<LEEFTIJD>>", age).replace("<<BERICHT>>", msg);
     let prompt = tokenizer.apply_chat_template([{ role: "system", content: SYSTEM }, { role: "user", content: user }],
@@ -193,8 +199,9 @@ datasets:
 Research demo of [{ORIG}](https://huggingface.co/{ORIG}): type a parent's message about a sick child (Dutch/Flemish) and
 get an urgency (U1–U5), alarm symptoms and a short rationale. **Not a medical device.**
 
-The model runs entirely in your browser with [Transformers.js](https://huggingface.co/docs/transformers.js): WebGPU when
-available (Chrome, Edge), otherwise CPU (slower). It uses a 4-bit ONNX version of the model,
+The model runs entirely in your browser with [Transformers.js](https://huggingface.co/docs/transformers.js) on WebGPU:
+open it in a recent Chrome or Edge on a computer. Without WebGPU the page says so (the browser's CPU backend lacks an
+operator the model needs). It uses a 4-bit ONNX version of the model,
 [{onnx_repo}](https://huggingface.co/{onnx_repo}), which can occasionally answer differently from the original.
 
 Why a static Space: Gradio Spaces on the free CPU now need a paid PRO subscription; static Spaces are free, and running
@@ -236,8 +243,11 @@ Space [{space_repo}](https://huggingface.co/spaces/{space_repo}).
   (asymmetric, block 32), the same format as the base graph. Embeddings, norms and other weights were not trained and stay
   as they are.
 - Checks: re-quantizing an untouched weight reproduces the base graph (99.8% identical bytes, identical scales); on 5 dev
-  cases the q4 model on CPU gave the same urgency as the evaluation run in 4 of 5.
-- Files: `onnx/model_q4f16.onnx` (WebGPU) and `onnx/model_q4.onnx` (CPU/WASM).
+  cases the q4 model on CPU gave the same urgency as the evaluation run in 4 of 5; the q4f16 model in the demo Space
+  (WebGPU) answered the two example messages as expected (U2 and U5).
+- Files: `onnx/model_q4f16.onnx` (WebGPU in the browser) and `onnx/model_q4.onnx` (fp32 activations; runs in Python
+  onnxruntime on CPU, which is how it was tested; onnxruntime-web's WASM backend lacks `GatherBlockQuantized`, so in the
+  browser use WebGPU).
 
 ## Usage (Transformers.js)
 ```js
