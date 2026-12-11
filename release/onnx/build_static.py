@@ -17,6 +17,7 @@ ALARM = {a["code"]: a["naam"] for a in guide["alarmsymptomen"]}
 LEVELS = {u["code"]: u["naam"] for u in guide["urgentieschaal"]}
 ORIG = "Michiel1/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO"
 DATA = "Michiel1/pediatrie-triage-nl"
+CODE = "MichielDan/pediatrie-triage"
 
 HTML = r"""<!DOCTYPE html>
 <html lang="nl">
@@ -81,7 +82,8 @@ HTML = r"""<!DOCTYPE html>
   </div>
   <footer class="muted">
     <p>Model: <a href="https://huggingface.co/__ORIG__">__ORIG__</a> (grpo_v2 seed 2), hier als 4-bit ONNX:
-       <a href="https://huggingface.co/__ONNX__">__ONNX__</a> · Data: <a href="https://huggingface.co/datasets/__DATA__">__DATA__</a></p>
+       <a href="https://huggingface.co/__ONNX__">__ONNX__</a> · Data: <a href="https://huggingface.co/datasets/__DATA__">__DATA__</a>
+       · Code: <a href="https://github.com/__CODE__">github.com/__CODE__</a></p>
     <p>Draait met <a href="https://huggingface.co/docs/transformers.js">Transformers.js</a> op WebGPU: gebruik een recente Chrome of Edge op een computer.
        De 4-bit-versie kan af en toe anders antwoorden dan het originele model. Cursusproject Advanced NLP, KU Leuven (Michiel Daneels, Lars Lagauw). Built with Llama.</p>
   </footer>
@@ -178,7 +180,7 @@ html = (HTML.replace("__SYSTEM__", json.dumps(tp.SYSTEM, ensure_ascii=False))
         .replace("__TEMPLATE__", json.dumps(tp.TEMPLATE, ensure_ascii=False))
         .replace("__LEVELS__", json.dumps(LEVELS, ensure_ascii=False))
         .replace("__ALARM__", json.dumps(ALARM, ensure_ascii=False))
-        .replace("__ONNX__", onnx_repo).replace("__ORIG__", ORIG).replace("__DATA__", DATA))
+        .replace("__CODE__", CODE).replace("__ONNX__", onnx_repo).replace("__ORIG__", ORIG).replace("__DATA__", DATA))
 
 SPACE_README = f"""---
 title: Pediatrische triage NL (demo)
@@ -203,6 +205,9 @@ The model runs entirely in your browser with [Transformers.js](https://huggingfa
 open it in a recent Chrome or Edge on a computer. Without WebGPU the page says so (the browser's CPU backend lacks an
 operator the model needs). It uses a 4-bit ONNX version of the model,
 [{onnx_repo}](https://huggingface.co/{onnx_repo}), which can occasionally answer differently from the original.
+
+Code, data pipeline, training, evaluation and the full write-up: https://github.com/{CODE}
+(the README lists every release and the measured run times).
 
 Why a static Space: Gradio Spaces on the free CPU now need a paid PRO subscription; static Spaces are free, and running
 the model in the browser keeps it free for everyone. Course project Advanced NLP (KU Leuven), Michiel Daneels and
@@ -231,7 +236,7 @@ datasets:
 # {onnx_repo.split('/')[1]}
 
 4-bit ONNX version of [{ORIG}](https://huggingface.co/{ORIG}) for in-browser use with Transformers.js. It powers the demo
-Space [{space_repo}](https://huggingface.co/spaces/{space_repo}).
+Space [{space_repo}](https://huggingface.co/spaces/{space_repo}). Code: https://github.com/{CODE}.
 
 > **Research model. NOT a medical device.** Do not use it to decide whether a child needs care. In an emergency, call 112.
 
