@@ -113,7 +113,18 @@ Paired bootstrap on test, GRPO v2 − SFT (3 seeds):
 
 All trained models are much weaker on clinician gold than on the silver validation set: SFT reaches κw 0.88 on silver against 0.68 on gold. **About one in four U1–U2 children is still triaged as less urgent.**
 
-For scale: two pediatricians who labelled 25 blind cases independently reached κw 0.69 [0.51, 0.82], with exact agreement 48%. Those are different cases (blind, without an AI proposal), so the numbers are not directly comparable. Still, the urgency of a single message is hard to pin down, even for clinicians.
+**Compared with two pediatricians.** Two pediatricians each labelled 25 blind test cases, without seeing an AI proposal. Both gave U1–U5 on 23 of them. On those 23 cases, the systems compare with each pediatrician as follows:
+
+| Same 23 blind cases | Weighted κ | Exact | Within one level |
+|---|---|---|---|
+| Pediatrician 1 vs pediatrician 2 | 0.69 [0.51, 0.82] | 0.48 | 0.96 |
+| GRPO v2, 3 seeds (this model is seed 2) vs pediatrician 1 / 2 | 0.55 / 0.45 | 0.51 / 0.38 | 0.84 / 0.74 |
+| SFT (3 seeds) vs pediatrician 1 / 2 | 0.58 / 0.45 | 0.55 / 0.36 | 0.84 / 0.75 |
+| Qwen3-8B 4-bit zero-shot vs pediatrician 1 / 2 | 0.67 / 0.52 | 0.52 / 0.22 | 1.00 / 0.96 |
+
+- The urgency of a single message is hard to pin down: the two pediatricians chose the same level in only half of the cases.
+- They were almost always within one level of each other. The model is more often two or more levels off, and that is where the dangerous errors are.
+- With 23 cases, all of these numbers are rough. Computed with `src/blind_agreement.py`.
 
 ## Limitations
 
