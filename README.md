@@ -2,9 +2,15 @@
 
 Course project for Advanced NLP (KU Leuven), team Michiel Daneels + Lars Lagauw.
 A Dutch/Flemish parent's message about a sick child goes in. The model returns JSON with urgency **U1–U5**, alarm symptoms (codes A01–A23) and a short rationale.
-Base model: Qwen3-1.7B. GRPO uses an asymmetric reward: −cost matrix (under-triage of U1–U2 is penalized heavily) + alarm-symptom bonus + valid-JSON reward.
+Base model: Qwen3.5-0.8B (the plan said Qwen3-1.7B). GRPO uses an asymmetric reward: −cost matrix (under-triage of U1–U2 is penalized heavily) + alarm-symptom bonus + valid-JSON reward.
 
 > Research material only. NOT a medical device. Training data is synthetic and has silver (LLM) labels. The test set has pediatrician gold labels and is not in this repository.
+
+## Release (v1.0)
+- Model: [Michiel1/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO](https://huggingface.co/Michiel1/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO) (grpo_v2 seed 2, chosen on dev cost; SFT seed 2 adapter for comparison). The name starts with "Llama" because the Llama 3.3 license requires it for models trained on Llama outputs (our silver labels).
+- Dataset: [Michiel1/pediatrie-triage-nl](https://huggingface.co/datasets/Michiel1/pediatrie-triage-nl) (gated; configs `train` and `eval`)
+- Demo: [Michiel1/pediatrie-triage-demo](https://huggingface.co/spaces/Michiel1/pediatrie-triage-demo)
+- Built with `python src/build_release.py {dataset,model,space}`; cards and the demo app are in `release/`.
 
 ## Setup
 ```bash

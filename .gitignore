@@ -39,3 +39,7 @@ __pycache__/
 # --- CLI ---
 .cli_config.json
 kaggle_runs/
+
+# --- HF release build output (test split inside) ---
+release/build/
+release/*.log

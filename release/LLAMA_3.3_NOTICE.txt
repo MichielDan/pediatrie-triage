@@ -1,0 +1,7 @@
+Built with Llama.
+
+The silver training labels (urgency, alarm codes, rationale) in this release were produced by
+meta-llama/Llama-3.3-70B-Instruct. Llama 3.3 is licensed under the Llama 3.3 Community License,
+Copyright © Meta Platforms, Inc. All Rights Reserved.
+License: https://www.llama.com/llama3_3/license/
+Acceptable Use Policy: https://www.llama.com/llama3_3/use-policy/
