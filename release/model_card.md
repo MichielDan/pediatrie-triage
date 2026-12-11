@@ -73,7 +73,9 @@ out = model.generate(**enc, max_new_tokens=300, do_sample=False)
 print(tp.parse(tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)))
 ```
 
-**Demo.** `demo_pediatrie_triage.ipynb` in this repository starts a small web app (Gradio) around the model. Download it, open it in Colab (*Runtime > Change runtime type > T4 GPU*) or Kaggle (turn on *Internet*), and choose *Run all*. The last cell shows the app and a temporary public link. On CPU an answer takes about 2–3 minutes.
+**Demo.** Try it in the browser at [larslagauw110100/pediatrie-triage-demo](https://huggingface.co/spaces/larslagauw110100/pediatrie-triage-demo), a free Space where a 4-bit ONNX version of this model ([larslagauw110100/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO-ONNX](https://huggingface.co/larslagauw110100/Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO-ONNX)) runs on WebGPU (recent Chrome or Edge on a computer). The 4-bit answers can differ slightly from this model: 4 of 5 dev urgencies were equal.
+
+Without WebGPU, use the full model: `demo_pediatrie_triage.ipynb` in this repository starts a small web app (Gradio) around it. Download it, open it in Colab (*Runtime > Change runtime type > T4 GPU*) or Kaggle (turn on *Internet*), and choose *Run all*. The last cell shows the app and a temporary public link. On CPU an answer takes about 2–3 minutes.
 
 To use the adapters instead of the merged weights, load `Qwen/Qwen3.5-0.8B`. Then merge `adapters/sft_seed2` (`PeftModel.from_pretrained(...).merge_and_unload()`) and apply `adapters/grpo_v2_seed2` on top. For the SFT-only comparison, use `adapters/sft_seed2` alone.
 
@@ -86,7 +88,7 @@ To use the adapters instead of the merged weights, load `Qwen/Qwen3.5-0.8B`. The
 | GRPO | From the merged SFT model, new LoRA (r=16). Reward = −cost matrix (pediatrician-approved; under-triage of U1–U2 costs most) + 0.25 × alarm-code bonus + 0.25 × valid-JSON reward. 8 generations per prompt, 1 epoch, lr 2e-5, KL anchor β = 0.04, batch-level advantage scaling, seed 2. |
 | Selection | Of 3 seeds, seed 2 had the lowest mean cost on the pediatrician-reviewed **dev** set. The test set was not used for any choice. |
 
-Compute: Kaggle T4 GPUs. SFT takes about 15 minutes per seed and GRPO a few hours per seed. Code and exact settings are in the [GitHub repository](https://github.com/MichielDan/pediatrie-triage), via `python main.py`, which also reproduces the numbers below.
+Compute: Kaggle T4 GPUs. Measured on one T4: SFT about 1 h per seed and GRPO about 3.8 h per seed, both including evaluation (about 15 GPU hours for the full run with 3 seeds). Code and exact settings are in the [GitHub repository](https://github.com/MichielDan/pediatrie-triage), via `python main.py`, which also reproduces the numbers below.
 
 **Note on the variant.** The planned GRPO run (β = 0, 3-epoch SFT start) did **not** beat SFT on the validation set. This model is a post-hoc variant ("grpo_v2", β = 0.04 + batch scaling). We report it as such: it was chosen after seeing validation results, before the test set was scored.
 
