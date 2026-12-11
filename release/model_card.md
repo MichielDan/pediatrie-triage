@@ -94,7 +94,7 @@ Compute: Kaggle T4 GPUs. Measured on one T4: SFT about 1 h per seed and GRPO abo
 
 ## Results
 
-Test set: 149 Dutch/Flemish vignettes written separately from the training pipeline. Gold labels come from pediatrician 1 (AI-assisted review). The 50 blind, double-annotated cases are not yet adjudicated and are not included. Mean cost uses the cost matrix (0 = correct, up to 100 = U1 predicted as U5). "U1–U2 under-triage" is the share of gold U1–U2 cases predicted as less urgent. Systems with 3 seeds show the mean over seeds.
+Test set: 149 Dutch/Flemish vignettes written separately from the training pipeline. Gold labels come from pediatrician 1 (AI-assisted review). The 50 blind cases are not included here: a second pediatrician rated only 25 of them and there is no adjudication. They are compared separately below. Mean cost uses the cost matrix (0 = correct, up to 100 = U1 predicted as U5). "U1–U2 under-triage" is the share of gold U1–U2 cases predicted as less urgent. Systems with 3 seeds show the mean over seeds.
 
 | System | Accuracy | Weighted κ | Mean cost ↓ | U1–U2 under-triage ↓ | Over-triage | Alarm F1 |
 |---|---|---|---|---|---|---|
