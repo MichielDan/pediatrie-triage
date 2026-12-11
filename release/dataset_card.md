@@ -38,7 +38,7 @@ extra_gated_fields:
   I understand this is research data and not for clinical use: checkbox
 ---
 
-# Pediatrie-triage NL (v1.0)
+# Pediatrie-triage NL (v1.1)
 
 Dutch and Flemish messages from parents about a sick child, labelled for **triage urgency (U1–U5)** and **alarm symptoms (A01–A23)**.
 
@@ -182,6 +182,6 @@ Also in the repo:
   title  = {Pediatrie-triage NL: synthetic Dutch pediatric triage messages with pediatrician gold labels},
   author = {Daneels, Michiel and Lagauw, Lars},
   year   = {2026},
-  note   = {Course project Advanced NLP, KU Leuven. Version 1.0}
+  note   = {Course project Advanced NLP, KU Leuven. Version 1.1}
 }
 ```

@@ -8,8 +8,8 @@ Usage:
 Cards and the demo app are in release/ (model_card.md, dataset_card.md, space_app.py, ...); this script copies them.
 Released system: grpo_v2 seed 2 (GRPO on top of SFT seed 2), chosen on dev cost (lowest of the 3 seeds), never on
 test. SFT seed 2 (its start model) is shipped as an adapter for comparison.
---with-test adds the 200 test cases with pediatrician-1 gold. Only after both pediatricians agreed to publication;
-the dataset repo is gated so the test set stays out of web crawls.
+--with-test adds the 200 test cases with pediatrician-1 gold (released in v1.1 with pediatrician 1's consent, anonymous;
+pediatrician 2's labels are never included). The dataset repo is gated so the test set stays out of web crawls.
 --check n: run the merged model on n dev cases and compare with results/dev/grpo_v2_s2.predictions.jsonl.
 Upload: hf upload <repo> release/build/<part> . --repo-type {model,dataset,space}
 A Gradio Space on free CPU now needs HF PRO, so the demo is also shipped as a notebook that runs the same app code
