@@ -2,6 +2,7 @@
 Research demo only, not a medical device."""
 import importlib.util
 import json
+from pathlib import Path
 
 import gradio as gr
 import torch
@@ -15,7 +16,8 @@ spec.loader.exec_module(tp)
 tok = AutoTokenizer.from_pretrained(REPO)
 model = AutoModelForCausalLM.from_pretrained(REPO, dtype=torch.float32).eval()
 
-CODES = json.load(open("handleiding_v0.1.json"))  # bundled: the dataset repo is gated
+# The guide ships with the Space (build_release.py copies it): the dataset repo is gated, so an anonymous download fails.
+CODES = json.load(open(Path(__file__).with_name("handleiding_v0.1.json"), encoding="utf-8"))
 ALARM = {a["code"]: a["naam"] for a in CODES["alarmsymptomen"]}
 LEVELS = {u["code"]: f'{u["code"]} – {u["naam"]}' for u in CODES["urgentieschaal"]}
 WARNING = ("**Onderzoeksdemo, geen medisch hulpmiddel.** Gebruik dit nooit om te beslissen of een kind zorg nodig "
