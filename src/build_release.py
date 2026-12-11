@@ -85,7 +85,7 @@ def test_rows():
     out = []
     for m in json.load(open(ROOT / "data/test_metadata.json"))["cases"]:
         rec = reviewed[m["test_id"]]
-        if m["is_blind_shared"]:  # v1.0: pediatrician 1's independent label; v1.1: adjudicated with pediatrician 2
+        if m["is_blind_shared"]:  # pediatrician 1's independent label (pediatrician 2 rated only 25, not released)
             label = rec.get("adjudicated_label") or rec["independent"]["p1"]
             src = "adjudicatie pediater 1+2" if rec.get("adjudicated_label") else "pediater 1 (blind, onafhankelijk)"
             row = eval_row(m, label, src, "blind")

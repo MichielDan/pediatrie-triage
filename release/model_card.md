@@ -111,12 +111,14 @@ Paired bootstrap on test, GRPO v2 − SFT (3 seeds):
 
 All trained models are much weaker on clinician gold than on the silver validation set: SFT reaches κw 0.88 on silver against 0.68 on gold. **About one in four U1–U2 children is still triaged as less urgent.**
 
+For scale: two pediatricians who labelled 25 blind cases independently reached κw 0.69 [0.51, 0.82], with exact agreement 48%. Those are different cases (blind, without an AI proposal), so the numbers are not directly comparable. Still, the urgency of a single message is hard to pin down, even for clinicians.
+
 ## Limitations
 
 - **Not clinically validated, not a medical device.** Never use it for real triage.
 - **Synthetic training data with silver labels.** A hand check of 120 training rows found the alarm codes correct in only 54%. The messages are LLM-written and can sound unnatural to clinicians.
 - **Fixed alarm list (A01–A23).** The pediatrician noted missing signs: head-trauma criteria, new-onset diabetes signs, arterial bleeding and major trauma, large burns, bradypnoea. The model cannot output these.
-- **Small model, small test set** (149 cases). The confidence intervals are wide.
+- **Small model, small test set** (149 cases), gold from one pediatrician. The confidence intervals are wide.
 - **Biggest errors** are in topics that are rare in training, such as intoxication and suicidality.
 - **Covers only the first message.** The model never asks follow-up questions.
 

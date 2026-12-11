@@ -68,7 +68,12 @@ train = load_dataset("Michiel1/pediatrie-triage-nl", "train")
 evals = load_dataset("Michiel1/pediatrie-triage-nl", "eval")   # gated: accept the terms on the Hub first
 ```
 
-**Test, version note.** The 50 blind cases were labelled independently by two pediatricians. In v1.0, `urgentie` holds pediatrician 1's label (`gold_source` says which). A later version adds the adjudicated label and Cohen's κ between the two pediatricians. In our model evaluation, only the 149 AI-assisted cases with a usable urgency were scored so far.
+**Test, blind cases.** The 50 blind cases were meant to be labelled independently by two pediatricians.
+- Pediatrician 1 labelled all 50. `urgentie` holds that label (`gold_source` says which).
+- Pediatrician 2 labelled 25 of them. The other 25 rows of the returned workbook were marked as an AI draft; we do not use them. Pediatrician 2's labels are not released.
+- On the 25 double-rated cases: linear weighted κ = 0.69 [95% CI 0.51, 0.82] (n = 23 with U1–U5 from both), exact agreement 48%, within one level 96%. Pediatrician 2 was more often less urgent (9 cases) than more urgent (3).
+
+In our model evaluation, only the 149 AI-assisted cases with a usable urgency were scored.
 
 ## Fields
 
@@ -158,7 +163,7 @@ Also in the repo:
   - large burns;
   - bradypnoea;
   - reduced coping capacity of the caregiver.
-- **The gold labels come from one pediatrician** for most cases, and they reflect a Flemish out-of-hours GP setting.
+- **The gold labels come from one pediatrician**, and they reflect a Flemish out-of-hours GP setting. A second pediatrician double-rated only 25 cases (κw 0.69), so the agreement estimate is rough.
 - **The urgency scale** is a project scale derived from NTS. It is not an official protocol.
 
 ## License and terms

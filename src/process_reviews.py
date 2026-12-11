@@ -15,7 +15,8 @@ Rules (see README):
 - `Niet betrouwbaar te bepalen` is kept as its own outcome, never mapped onto U1-U5.
 - Blind rows keep both independent ratings untouched; the reference label for a blind case stays
   open until consensus/adjudication is recorded in data/adjudication.json (separate fields).
-- Agreement is computed only when every blind row has an urgency from both pediatricians.
+- Agreement is computed over the blind rows with an urgency from both pediatricians; missing rows are listed
+  (complete = False), never imputed.
 - Cost matrix (sheet Kostenmatrix_Voorstel, workbook p1): written to data/reviewed/cost_matrix.json only when
   `Akkoord` with unchanged values or `Aanpassen` with changed values, all numbers >= 0 and a zero diagonal.
   Anything else is flagged and no matrix is written (GRPO then keeps waiting; see reward.py).
@@ -24,6 +25,7 @@ cost_matrix.json (+ cost_matrix_flags.json)
 """
 import argparse
 import json
+import random
 import re
 import sys
 from datetime import datetime, timezone
@@ -135,13 +137,30 @@ def cohen_kappa_binary(a, b):
     return (po - pe) / (1 - pe) if pe < 1 else None
 
 
+def kappa_ci(graded, n_boot=2000, seed=0, alpha=0.05):
+    """Percentile bootstrap CI over cases for the linear weighted kappa."""
+    rng = random.Random(seed)
+    ks = []
+    for _ in range(n_boot):
+        s = [graded[rng.randrange(len(graded))] for _ in graded]
+        k = linear_weighted_kappa([x for x, _ in s], [y for _, y in s], LEVELS)
+        if k is not None:
+            ks.append(k)
+    ks.sort()
+    return [ks[int(alpha / 2 * len(ks))], ks[int((1 - alpha / 2) * len(ks)) - 1]]
+
+
 def agreement(blind):
+    """Agreement over the blind cases that have an urgency from both pediatricians.
+    If some are missing, the result says so (complete = False) and lists them; they are never imputed."""
     missing = [c for c, r in blind.items() if r["p1"]["urgentie"] is None or r["p2"]["urgentie"] is None]
-    if missing:
-        return {"computed": False, "reason": "onvolledige onafhankelijke beoordelingen", "missing_ids": missing}
+    blind = {c: r for c, r in blind.items() if c not in missing}
+    if not blind:
+        return {"computed": False, "reason": "geen casussen met beide onafhankelijke beoordelingen", "missing_ids": missing}
     both = [(r["p1"]["urgentie"], r["p2"]["urgentie"]) for r in blind.values()]
     graded = [(x, y) for x, y in both if x in LEVELS and y in LEVELS]
-    res = {"computed": True, "n_blind": len(both), "n_in_kappa": len(graded),
+    res = {"computed": True, "complete": not missing, "n_double_rated": len(both), "missing_ids": missing,
+           "n_in_kappa": len(graded),
            "unresolved_outcomes": {"p1_" + NBB: sum(x == NBB for x, _ in both),
                                    "p2_" + NBB: sum(y == NBB for _, y in both),
                                    "pairs_excluded_from_kappa": len(both) - len(graded)},
@@ -149,6 +168,8 @@ def agreement(blind):
     if graded:
         res["raw_agreement_urgency_in_kappa"] = sum(x == y for x, y in graded) / len(graded)
         res["linear_weighted_kappa_urgency"] = linear_weighted_kappa([x for x, _ in graded], [y for _, y in graded], LEVELS)
+        res["linear_weighted_kappa_urgency_ci95"] = kappa_ci(graded)
+        res["exact_or_adjacent_agreement_in_kappa"] = sum(abs(LEVELS.index(x) - LEVELS.index(y)) <= 1 for x, y in graded) / len(graded)
     # Symptom agreement: per code, present yes/no, over cases where both entered a code list.
     sym_rows = [(r["p1"]["alarmsymptomen_aanwezig"], r["p2"]["alarmsymptomen_aanwezig"]) for r in blind.values()]
     sym_rows = [(set(x), set(y)) for x, y in sym_rows if isinstance(x, list) and isinstance(y, list)]
