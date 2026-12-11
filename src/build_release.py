@@ -4,6 +4,7 @@ Usage:
   python src/build_release.py dataset [--with-test]   # -> release/build/dataset/
   python src/build_release.py model [--check 5]       # -> release/build/model/ (merged weights + adapters)
   python src/build_release.py space                   # -> release/build/space/
+  python src/build_release.py notebook                # -> release/build/notebook/ (Colab/Kaggle demo)
 Cards and the demo app are in release/ (model_card.md, dataset_card.md, space_app.py, ...); this script copies them.
 Released system: grpo_v2 seed 2 (GRPO on top of SFT seed 2), chosen on dev cost (lowest of the 3 seeds), never on
 test. SFT seed 2 (its start model) is shipped as an adapter for comparison.
@@ -11,6 +12,8 @@ test. SFT seed 2 (its start model) is shipped as an adapter for comparison.
 the dataset repo is gated so the test set stays out of web crawls.
 --check n: run the merged model on n dev cases and compare with results/dev/grpo_v2_s2.predictions.jsonl.
 Upload: hf upload <repo> release/build/<part> . --repo-type {model,dataset,space}
+A Gradio Space on free CPU now needs HF PRO, so the demo is also shipped as a notebook that runs the same app code
+(release/space_app.py) in Colab or Kaggle with a temporary share link.
 """
 import argparse
 import json
@@ -200,12 +203,47 @@ def space():
     shutil.copy(CARDS / "space_app.py", d / "app.py")
     shutil.copy(CARDS / "space_README.md", d / "README.md")
     shutil.copy(CARDS / "space_requirements.txt", d / "requirements.txt")
+    shutil.copy(ROOT / "guidelines/handleiding_v0.1.json", d / "handleiding_v0.1.json")
     print(f"space written to {d.relative_to(ROOT)}")
+
+
+def notebook():
+    """The Space app as a notebook: guide labels inlined (the dataset is gated), GPU if available, share link."""
+    guide = json.load(open(ROOT / "guidelines/handleiding_v0.1.json"))
+    codes = {"alarmsymptomen": [{"code": a["code"], "naam": a["naam"]} for a in guide["alarmsymptomen"]],
+             "urgentieschaal": [{"code": u["code"], "naam": u["naam"]} for u in guide["urgentieschaal"]]}
+    app = (CARDS / "space_app.py").read_text()
+    for old, new in [('CODES = json.load(open("handleiding_v0.1.json"))  # bundled: the dataset repo is gated',
+                      "CODES = " + json.dumps(codes, ensure_ascii=False, indent=1)),
+                     ("from_pretrained(REPO, dtype=torch.float32).eval()",
+                      "from_pretrained(REPO, dtype=DTYPE).to(DEV).eval()"),
+                     ('enc = tok(prompt, return_tensors="pt")', 'enc = tok(prompt, return_tensors="pt").to(DEV)'),
+                     ("demo.launch()", "demo.launch(share=True, debug=True)")]:
+        assert old in app, old
+        app = app.replace(old, new)
+    app = app.replace("REPO = ", 'DEV = "cuda" if torch.cuda.is_available() else "cpu"\n'
+                      "DTYPE = torch.float16 if DEV == \"cuda\" else torch.float32\nREPO = ", 1)
+    intro = ("# Pediatrische triage (NL): demo\n\n"
+             "Interactive demo of [Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO](https://huggingface.co/Michiel1/"
+             "Llama-pediatrie-triage-Qwen3.5-0.8B-GRPO). **Research demo, not a medical device.** Built with Llama.\n\n"
+             "1. Colab: *Runtime > Change runtime type > T4 GPU* (CPU also works, about 2–3 minutes per answer). "
+             "Kaggle: turn on *Internet* and optionally a GPU.\n"
+             "2. *Run all*. The last cell prints a public `gradio.live` link (valid 72 hours) and shows the app inline.")
+    cells = [{"cell_type": "markdown", "metadata": {}, "source": intro},
+             {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
+              "source": "!pip install -q transformers==5.25.0 gradio"},
+             {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": app}]
+    nb = {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
+                                       "accelerator": "GPU"}, "nbformat": 4, "nbformat_minor": 5}
+    d = OUT / "notebook"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "demo_pediatrie_triage.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1))
+    print(f"notebook written to {d.relative_to(ROOT)}")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["dataset", "model", "space"])
+    ap.add_argument("part", choices=["dataset", "model", "space", "notebook"])
     ap.add_argument("--with-test", action="store_true")
     ap.add_argument("--check", type=int, default=0)
     args = ap.parse_args()
@@ -213,8 +251,10 @@ def main():
         dataset(args.with_test)
     elif args.part == "model":
         model(args.check)
-    else:
+    elif args.part == "space":
         space()
+    else:
+        notebook()
 
 
 if __name__ == "__main__":

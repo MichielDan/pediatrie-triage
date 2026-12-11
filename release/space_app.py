@@ -15,8 +15,7 @@ spec.loader.exec_module(tp)
 tok = AutoTokenizer.from_pretrained(REPO)
 model = AutoModelForCausalLM.from_pretrained(REPO, dtype=torch.float32).eval()
 
-CODES = json.load(open(hf_hub_download("Michiel1/pediatrie-triage-nl", "guidelines/handleiding_v0.1.json",
-                                       repo_type="dataset")))
+CODES = json.load(open("handleiding_v0.1.json"))  # bundled: the dataset repo is gated
 ALARM = {a["code"]: a["naam"] for a in CODES["alarmsymptomen"]}
 LEVELS = {u["code"]: f'{u["code"]} – {u["naam"]}' for u in CODES["urgentieschaal"]}
 WARNING = ("**Onderzoeksdemo, geen medisch hulpmiddel.** Gebruik dit nooit om te beslissen of een kind zorg nodig "

@@ -46,6 +46,7 @@ Course project for Advanced NLP (KU Leuven, 2026), project type "better model". 
 | `adapters/sft_seed2/` | SFT LoRA adapter, which is the start model of the GRPO run (for comparison) |
 | `adapters/grpo_v2_seed2/` | GRPO LoRA adapter, applied on top of the merged SFT model |
 | `triage_prompt.py` | The exact prompt used in training and evaluation, plus a JSON parser |
+| `demo_pediatrie_triage.ipynb` | Interactive demo for Colab or Kaggle (see [Usage](#usage)) |
 | `LLAMA_3.3_NOTICE.txt` | Llama 3.3 attribution |
 
 ## Usage
@@ -71,6 +72,8 @@ enc = tok(prompt, return_tensors="pt")
 out = model.generate(**enc, max_new_tokens=300, do_sample=False)
 print(tp.parse(tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)))
 ```
+
+**Demo.** `demo_pediatrie_triage.ipynb` in this repository starts a small web app (Gradio) around the model. Download it, open it in Colab (*Runtime > Change runtime type > T4 GPU*) or Kaggle (turn on *Internet*), and choose *Run all*. The last cell shows the app and a temporary public link. On CPU an answer takes about 2–3 minutes.
 
 To use the adapters instead of the merged weights, load `Qwen/Qwen3.5-0.8B`. Then merge `adapters/sft_seed2` (`PeftModel.from_pretrained(...).merge_and_unload()`) and apply `adapters/grpo_v2_seed2` on top. For the SFT-only comparison, use `adapters/sft_seed2` alone.
 
